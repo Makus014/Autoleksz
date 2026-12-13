@@ -54,9 +54,9 @@ Frontmatter fields:
 | `meta`    | no       | The grey line under the heading. Leave it out to show no line.                                                                                                                                        |
 | `stack`   | no       | List of technologies, shown as a monospace line under the text.                                                                                                          |
 | `link`    | no       | A link shown under the text, with `label` and `href` keys (used by archive cards such as "Read more").                                                                   |
-| `url`     | no       | Live site. Shown as a text link right under the `meta` line, and it also wraps the screenshot.                                                                           |
-| `urlLabel` | no      | Text for the `url` link and the screenshot's title bar. Defaults to the `url` without `https://` and the trailing slash.                                                 |
-| `image`   | no       | Screenshot shown in a small retro window under the link, as a path under `public/` (for example `/projects/name.png`). Needs `imageAlt`, `imageWidth` and `imageHeight`. |
+| `url`     | no       | Live site. Shown as a button-style link under the screenshot (or under the `meta` line when there is no screenshot), and it also wraps the screenshot.                                                                           |
+| `urlLabel` | no      | Text for the `url` button and the screenshot's title bar. Defaults to the `url` without `https://` and the trailing slash.                                                 |
+| `image`   | no       | Screenshot shown in a small retro window under the heading and `meta` line, as a path under `public/` (for example `/projects/name.png`). Needs `imageAlt`, `imageWidth` and `imageHeight`. |
 | `imageAlt` | with `image` | Alt text for the screenshot.                                                                                                                                      |
 | `imageWidth`, `imageHeight` | with `image` | The image's pixel size, so the page does not shift while it loads. The image still scales down to fit its container.                                  |
 

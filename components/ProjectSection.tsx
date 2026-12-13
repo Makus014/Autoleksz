@@ -11,7 +11,7 @@ type ProjectSectionProps = {
   meta?: string;
   stack?: string[];
   link?: { label: string; href: string };
-  /** Live site: a text link under the meta line, also wrapped around the screenshot. */
+  /** Live site: a button under the screenshot, also wrapped around the screenshot. */
   url?: string;
   urlLabel?: string;
   image?: { src: string; alt: string; width: number; height: number };
@@ -36,12 +36,14 @@ export default function ProjectSection({
     <article className={variant === 'card' ? `${styles.project} ${styles.card}` : styles.project}>
       <Heading className={styles.title}>{title}</Heading>
       {meta && <p className={styles.meta}>{meta}</p>}
-      {url && (
-        <p className={styles.site}>
-          <a href={url}>{siteLabel}</a>
-        </p>
-      )}
       {image && <ProjectScreenshot {...image} title={siteLabel} href={url} />}
+      {url && (
+        <div className={styles.site}>
+          <a href={url} className={styles.siteButton}>
+            {siteLabel}
+          </a>
+        </div>
+      )}
       <div className={styles.body}>{children}</div>
       {stack && stack.length > 0 && <p className={styles.stack}>{stack.join(', ')}</p>}
       {link && (
