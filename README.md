@@ -1,7 +1,10 @@
-# Marcus Tadili, portfolio
+# AutoLeksz
 
-Personal portfolio site, styled as a retro desktop. Next.js (App Router, TypeScript) with a static
-export. Plain CSS, no UI library.
+Portfolio site for Marcus Tadili, styled as a retro desktop. Next.js (App Router, TypeScript) with a
+static export. Plain CSS, no UI library.
+
+Pages: About (`/`), Work (`/work/`), Side projects (`/side-projects/`), Before that
+(`/before-that/`), Tools (`/tools/`), Contact (`/contact/`).
 
 ## Run it
 
@@ -15,12 +18,14 @@ npm run typecheck  # tsc --noEmit
 npm run lint       # eslint
 ```
 
-`npm run build` writes the finished site to `out/`. It can be served by any static host.
+`npm run build` writes the finished site to `out/` (one `index.html` per route, for example
+`out/work/index.html`). Any static host or static file server can serve that folder. The build
+downloads the Pixelify Sans font from Google Fonts, so it needs network access.
 
 ## Add a project
 
-Each project is one MDX file in `content/projects/`. Add a file and it appears on the homepage at
-the next build, no code changes needed.
+Each project is one MDX file in `content/projects/`. Add a file and it appears on its page at the
+next build, no code changes needed. Projects are filtered by `section` and sorted by `order`.
 
 ```mdx
 ---
@@ -38,26 +43,34 @@ Description paragraphs go here, written as normal Markdown.
 
 Frontmatter fields:
 
-| Field     | Required | Meaning                                                                 |
-| --------- | -------- | ----------------------------------------------------------------------- |
-| `title`   | yes      | Project name, shown as the heading.                                     |
-| `section` | yes      | `work` (the Work window) or `side` (the "Things I'm building" window). |
-| `order`   | yes      | Number. Projects sort ascending within their section.                   |
-| `meta`    | no       | The grey line under the heading.                                        |
-| `stack`   | no       | List of technologies, shown as a monospace line under the text.        |
+| Field     | Required | Meaning                                                                                                                                                                  |
+| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `title`   | yes      | Project name, shown as the heading.                                                                                                                                      |
+| `section` | yes      | `work` (the Work page), `side` (the "Things I'm building on the side" window on Side projects) or `archive` (a card in "Archive – older projects" on Side projects).     |
+| `order`   | yes      | Number. Projects sort ascending within their section.                                                                                                                    |
+| `meta`    | no       | The grey line under the heading.                                                                                                                                         |
+| `stack`   | no       | List of technologies, shown as a monospace line under the text.                                                                                                          |
+| `link`    | no       | A link shown under the text, with `label` and `href` keys (used by archive cards such as "Read more").                                                                   |
 
-The Markdown body is the description. Two components are available inside project files:
-`<FlowDiagram />` (the Onboardly flow diagram) and `<Todo>text</Todo>` (a visible placeholder line).
+The Markdown body is the description, and links inside it work as normal Markdown links. Two
+components are available inside project files: `<FlowDiagram />` (the Onboardly flow diagram) and
+`<Todo>text</Todo>` (a visible placeholder line).
 
-The "Before that", "Tools" and "Contact" windows are plain content in `app/page.tsx`.
+The text of the other pages (About, Before that, Tools, Contact) lives in `components/About.tsx` and
+`app/<page>/page.tsx`.
+
+## Site details
+
+- Page titles use the template `%s · AutoLeksz`; the home page title is `AutoLeksz`. Metadata lives in
+  `app/layout.tsx` and each `app/<page>/page.tsx`.
+- `metadataBase` in `app/layout.tsx` is a placeholder until there is a domain (see the TODO there).
+- The menu bar, taskbar and active-page state come from `lib/nav.ts`.
+- The roaming dog is decoration drawn with CSS only (`components/Pet.tsx`). It stops moving when the
+  visitor prefers reduced motion.
 
 ## Deploy to Vercel
 
-1. Push the repository to GitHub.
-2. In Vercel, choose Add New, Project, and import the repository. Vercel detects Next.js; keep the
-   defaults (build command `npm run build`). The `output: 'export'` setting in `next.config.mjs`
-   makes it a fully static site.
-3. Deploy. Every push to the production branch redeploys.
-
-Social preview URLs use `VERCEL_PROJECT_PRODUCTION_URL` when it is set. Once there is a real domain,
-set `metadataBase` in `app/layout.tsx` to it (marked with a TODO).
+1. Push the repository and import it in Vercel as a new project.
+2. Framework preset: Next.js. Build command `npm run build`. Because `next.config.mjs` sets
+   `output: 'export'`, Vercel serves the static export, and no environment variables are needed.
+3. Once a domain exists, set it in `metadataBase` in `app/layout.tsx`.

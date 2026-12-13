@@ -1,4 +1,7 @@
 .taskbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
   background: #c3c3c3;
   border-top: 2px solid #ffffff;
   box-shadow: 0 -1px #dfdfdf;
@@ -8,11 +11,10 @@
   align-items: center;
   gap: 4px;
   font-size: 13px;
-  line-height: 1.6;
 }
 
 .start {
-  font-family: var(--font-display);
+  font-family: var(--font-pixel), Tahoma, sans-serif;
   font-weight: 700;
   background: #c3c3c3;
   border: 2px solid;
@@ -29,17 +31,23 @@
 }
 
 .link:focus-visible {
-  outline-offset: -5px;
+  outline-offset: 1px;
 }
 
-.pressed {
+.active {
   border-color: #1a1a1a #ffffff #ffffff #1a1a1a;
   background: #dcdcdc;
 }
 
-.clock {
+.place {
   margin-left: auto;
   border: 1px solid;
   border-color: #808080 #ffffff #ffffff #808080;
   padding: 3px 10px;
+}
+
+@media (max-width: 600px) {
+  .link {
+    display: none;
+  }
 }

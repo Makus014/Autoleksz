@@ -1,0 +1,23 @@
+.desktop {
+  background: #2f7f7d;
+  color: #111111;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1 0 auto;
+  width: 100%;
+  padding: 48px 32px 72px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: 20px 10px 64px 10px;
+    gap: 20px;
+  }
+}

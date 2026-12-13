@@ -5,7 +5,10 @@ import { compileMDX } from 'next-mdx-remote/rsc';
 import FlowDiagram from '@/components/FlowDiagram';
 import { Todo } from '@/components/Todo';
 
-export type ProjectSectionName = 'work' | 'side';
+/** work = Work page, side = top window of Side projects, archive = "Archive – older projects" cards. */
+export type ProjectSectionName = 'work' | 'side' | 'archive';
+
+const SECTIONS: ProjectSectionName[] = ['work', 'side', 'archive'];
 
 export type ProjectFrontmatter = {
   title: string;
@@ -13,6 +16,7 @@ export type ProjectFrontmatter = {
   order: number;
   stack?: string[];
   section: ProjectSectionName;
+  link?: { label: string; href: string };
 };
 
 export type Project = ProjectFrontmatter & {
@@ -25,17 +29,21 @@ const PROJECTS_DIR = path.join(process.cwd(), 'content', 'projects');
 const mdxComponents = { FlowDiagram, Todo };
 
 function assertFrontmatter(slug: string, fm: Partial<ProjectFrontmatter>): ProjectFrontmatter {
+  const where = `content/projects/${slug}.mdx`;
   if (typeof fm.title !== 'string' || fm.title === '') {
-    throw new Error(`content/projects/${slug}.mdx: frontmatter "title" is required`);
+    throw new Error(`${where}: frontmatter "title" is required`);
   }
   if (typeof fm.order !== 'number') {
-    throw new Error(`content/projects/${slug}.mdx: frontmatter "order" must be a number`);
+    throw new Error(`${where}: frontmatter "order" must be a number`);
   }
-  if (fm.section !== 'work' && fm.section !== 'side') {
-    throw new Error(`content/projects/${slug}.mdx: frontmatter "section" must be "work" or "side"`);
+  if (!fm.section || !SECTIONS.includes(fm.section)) {
+    throw new Error(`${where}: frontmatter "section" must be one of ${SECTIONS.join(', ')}`);
   }
   if (fm.stack !== undefined && !Array.isArray(fm.stack)) {
-    throw new Error(`content/projects/${slug}.mdx: frontmatter "stack" must be a list`);
+    throw new Error(`${where}: frontmatter "stack" must be a list`);
+  }
+  if (fm.link !== undefined && (typeof fm.link?.label !== 'string' || typeof fm.link?.href !== 'string')) {
+    throw new Error(`${where}: frontmatter "link" needs "label" and "href"`);
   }
   return fm as ProjectFrontmatter;
 }

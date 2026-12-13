@@ -6,6 +6,27 @@
   align-items: flex-start;
 }
 
+.photo {
+  flex: 0 1 220px;
+  width: 220px;
+  max-width: 100%;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  background: #1a1a1a;
+  padding: 0;
+  line-height: 0;
+}
+
+/* The crop keeps the head and shoulders and cuts off the watermark at the bottom right of the photo. */
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 16%;
+}
+
 .text {
   flex: 1 1 380px;
   min-width: 0;
@@ -16,10 +37,9 @@
 
 .name {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-pixel), Tahoma, sans-serif;
   font-weight: 700;
-  /* The design uses 44px; it shrinks a little on very narrow screens so the name never overflows. */
-  font-size: clamp(34px, 10.5vw, 44px);
+  font-size: 44px;
   line-height: 1.05;
   overflow-wrap: anywhere;
 }
@@ -51,6 +71,17 @@
   min-height: 20px;
 }
 
-.button:focus-visible {
-  outline-offset: -6px;
+@media (max-width: 600px) {
+  .content {
+    padding: 14px;
+  }
+
+  .photo {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .name {
+    font-size: 36px;
+  }
 }
