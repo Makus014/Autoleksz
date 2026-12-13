@@ -1,0 +1,203 @@
+/* Desktop home. Hidden below 600px, where HomePhone takes over. */
+.root {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+@media (max-width: 599.98px) {
+  .root {
+    display: none;
+  }
+}
+
+.icons {
+  flex: 0 0 96px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.icon {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.iconLabel {
+  padding: 1px 4px;
+}
+
+.icon:focus-visible {
+  outline: none;
+}
+
+.icon:hover .iconLabel,
+.icon:focus-visible .iconLabel {
+  background: #0b2a7a;
+}
+
+.icon:hover svg,
+.icon:focus-visible svg {
+  outline: 1px dotted #ffffff;
+  outline-offset: 2px;
+}
+
+.window {
+  flex: 1 1 520px;
+  min-width: 0;
+  background: #c3c3c3;
+  border: 2px solid;
+  border-color: #ffffff #1a1a1a #1a1a1a #ffffff;
+  box-shadow:
+    inset -1px -1px #808080,
+    inset 1px 1px #dfdfdf;
+  padding: 3px;
+}
+
+.titlebar {
+  background: linear-gradient(90deg, #0b2a7a, #3a6fc4);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 4px 3px 8px;
+  font-family: var(--font-pixel), Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.title {
+  margin: 0;
+  font: inherit;
+}
+
+.controls {
+  display: flex;
+  gap: 2px;
+}
+
+.control {
+  width: 18px;
+  height: 16px;
+  background: #c3c3c3;
+  color: #111111;
+  border: 1px solid;
+  border-color: #ffffff #1a1a1a #1a1a1a #ffffff;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: center;
+}
+
+.windowBody {
+  padding: 10px 8px 8px 8px;
+}
+
+.tabs {
+  display: flex;
+  padding-left: 4px;
+}
+
+.tab {
+  position: relative;
+  top: 2px;
+  z-index: 1;
+  background: #c3c3c3;
+  border: 2px solid;
+  border-bottom: 0;
+  border-color: #ffffff #1a1a1a transparent #ffffff;
+  padding: 3px 16px 5px 16px;
+  font-size: 13px;
+}
+
+.panel {
+  border: 2px solid;
+  border-color: #ffffff #1a1a1a #1a1a1a #ffffff;
+  box-shadow: inset -1px -1px #808080;
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  align-items: flex-start;
+}
+
+.photo {
+  flex: 0 1 200px;
+  width: 200px;
+  max-width: 100%;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  background: #1a1a1a;
+  padding: 0;
+  line-height: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 16%;
+}
+
+.text {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.registered {
+  margin: 0;
+  font-size: 13px;
+  color: #3d3d3d;
+}
+
+.owner {
+  padding-left: 20px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-pixel), Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.line {
+  margin: 0;
+}
+
+.rule {
+  border-top: 2px solid #808080;
+  border-bottom: 1px solid #ffffff;
+  height: 0;
+}
+
+.education {
+  font-size: 13px;
+  color: #3d3d3d;
+}
+
+.side {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}

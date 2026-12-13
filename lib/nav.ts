@@ -1,6 +1,6 @@
 export type NavItem = {
   href: string;
-  /** Label in the header menu bar. The first letter is underlined, like a menu mnemonic. */
+  /** Full page name, used by the phone menu. */
   label: string;
   /** Shorter label on the taskbar. */
   short: string;

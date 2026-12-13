@@ -74,7 +74,7 @@ The text of the other pages (About, Before that, Tools, Contact) lives in `compo
 - Page titles use the template `%s · AutoLeksz`; the home page title is `AutoLeksz`. Metadata lives in
   `app/layout.tsx` and each `app/<page>/page.tsx`.
 - `metadataBase` in `app/layout.tsx` is a placeholder until there is a domain (see the TODO there).
-- The menu bar, taskbar and active-page state come from `lib/nav.ts`.
+- The phone menu, taskbar and active-page state come from `lib/nav.ts`.
 - The roaming dog is decoration drawn with CSS only (`components/Pet.tsx`). It stops moving when the
   visitor prefers reduced motion.
 
