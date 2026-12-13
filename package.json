@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/flatten-segments.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },

@@ -19,7 +19,10 @@ npm run lint       # eslint
 ```
 
 `npm run build` writes the finished site to `out/` (one `index.html` per route, for example
-`out/work/index.html`). Any static host or static file server can serve that folder. The build
+`out/work/index.html`). Any static host or static file server can serve that folder. A
+`postbuild` step (`scripts/flatten-segments.mjs`) copies the nested `__next.<route>/__PAGE__.txt`
+prefetch files to the dotted names the client router requests (`__next.<route>.__PAGE__.txt`), so
+those prefetches do not 404 on a plain static server. The build
 downloads the Pixelify Sans font from Google Fonts, so it needs network access.
 
 ## Add a project
