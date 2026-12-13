@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import AdBanner from './AdBanner';
 import ProjectScreenshot from './ProjectScreenshot';
 import styles from './ProjectSection.module.css';
 
@@ -11,9 +12,12 @@ type ProjectSectionProps = {
   meta?: string;
   stack?: string[];
   link?: { label: string; href: string };
-  /** Live site: a button under the screenshot, also wrapped around the screenshot. */
+  /** Live site: also wrapped around the screenshot. With adTagline it gets an ad banner under it. */
   url?: string;
   urlLabel?: string;
+  adTagline?: string;
+  adColor?: string;
+  adColorDark?: string;
   image?: { src: string; alt: string; width: number; height: number };
   children?: ReactNode;
 };
@@ -27,6 +31,9 @@ export default function ProjectSection({
   link,
   url,
   urlLabel,
+  adTagline,
+  adColor = '#6d28d9',
+  adColorDark = '#4c1d95',
   image,
   children,
 }: ProjectSectionProps) {
@@ -37,12 +44,8 @@ export default function ProjectSection({
       <Heading className={styles.title}>{title}</Heading>
       {meta && <p className={styles.meta}>{meta}</p>}
       {image && <ProjectScreenshot {...image} title={siteLabel} href={url} />}
-      {url && (
-        <div className={styles.site}>
-          <a href={url} className={styles.siteButton}>
-            {siteLabel}
-          </a>
-        </div>
+      {url && adTagline && (
+        <AdBanner url={url} tagline={adTagline} color={adColor} colorDark={adColorDark} label={siteLabel} />
       )}
       <div className={styles.body}>{children}</div>
       {stack && stack.length > 0 && <p className={styles.stack}>{stack.join(', ')}</p>}

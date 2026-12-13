@@ -54,8 +54,10 @@ Frontmatter fields:
 | `meta`    | no       | The grey line under the heading. Leave it out to show no line.                                                                                                                                        |
 | `stack`   | no       | List of technologies, shown as a monospace line under the text.                                                                                                          |
 | `link`    | no       | A link shown under the text, with `label` and `href` keys (used by archive cards such as "Read more").                                                                   |
-| `url`     | no       | Live site. Shown as a button-style link under the screenshot (or under the `meta` line when there is no screenshot), and it also wraps the screenshot.                                                                           |
-| `urlLabel` | no      | Text for the `url` button and the screenshot's title bar. Defaults to the `url` without `https://` and the trailing slash.                                                 |
+| `url`     | no       | Live site. Live site. It wraps the screenshot and is the target of the ad banner (see `adTagline`).                                                                           |
+| `urlLabel` | no      | Domain shown in the ad banner and the screenshot's title bar. Defaults to the `url` without `https://` and the trailing slash.                                                 |
+| `adTagline` | no | Tagline of the animated 468x60 banner ad under the screenshot. The banner shows only when both `url` and `adTagline` are set. |
+| `adColor`, `adColorDark` | no | Banner colours as CSS colours: the main band (left 72%) and the darker end band. Default to purple `#6d28d9` / `#4c1d95`. |
 | `image`   | no       | Screenshot shown in a small retro window under the heading and `meta` line, as a path under `public/` (for example `/projects/name.png`). Needs `imageAlt`, `imageWidth` and `imageHeight`. |
 | `imageAlt` | with `image` | Alt text for the screenshot.                                                                                                                                      |
 | `imageWidth`, `imageHeight` | with `image` | The image's pixel size, so the page does not shift while it loads. The image still scales down to fit its container.                                  |

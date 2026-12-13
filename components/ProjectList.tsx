@@ -19,6 +19,9 @@ export function ProjectList({ projects, headingLevel }: { projects: Project[]; h
             link={project.link}
             url={project.url}
             urlLabel={project.urlLabel}
+            adTagline={project.adTagline}
+            adColor={project.adColor}
+            adColorDark={project.adColorDark}
             image={
               project.image && project.imageAlt && project.imageWidth && project.imageHeight
                 ? {

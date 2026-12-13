@@ -17,10 +17,15 @@ export type ProjectFrontmatter = {
   stack?: string[];
   section: ProjectSectionName;
   link?: { label: string; href: string };
-  /** Live site. Shown as a text link under the meta line, and wraps the screenshot. */
+  /** Live site. Wraps the screenshot, and is the target of the ad banner. */
   url?: string;
   /** Text of the url link and the screenshot title bar. Defaults to the url without protocol. */
   urlLabel?: string;
+  /** Tagline of the ad banner under the screenshot. The banner shows only when url and adTagline are set. */
+  adTagline?: string;
+  /** Banner colour (left 72%) and its darker end band, as CSS colours. */
+  adColor?: string;
+  adColorDark?: string;
   /** Screenshot path under public/ (for example /projects/name.png). Needs imageAlt, imageWidth, imageHeight. */
   image?: string;
   imageAlt?: string;
@@ -59,6 +64,11 @@ function assertFrontmatter(slug: string, fm: Partial<ProjectFrontmatter>): Proje
   }
   if (fm.urlLabel !== undefined && typeof fm.urlLabel !== 'string') {
     throw new Error(`${where}: frontmatter "urlLabel" must be a string`);
+  }
+  for (const key of ['adTagline', 'adColor', 'adColorDark'] as const) {
+    if (fm[key] !== undefined && typeof fm[key] !== 'string') {
+      throw new Error(`${where}: frontmatter "${key}" must be a string`);
+    }
   }
   if (fm.image !== undefined) {
     if (
