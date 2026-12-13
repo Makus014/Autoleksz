@@ -1,0 +1,47 @@
+.window {
+  background: #c3c3c3;
+  border: 2px solid;
+  border-color: #ffffff #1a1a1a #1a1a1a #ffffff;
+  box-shadow:
+    inset -1px -1px #808080,
+    inset 1px 1px #dfdfdf;
+  padding: 3px;
+}
+
+.titlebar {
+  background: linear-gradient(90deg, #0b2a7a, #3a6fc4);
+  color: #ffffff;
+  padding: 3px 8px;
+  font-family: var(--font-pixel), Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.withControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 4px 3px 8px;
+}
+
+.title {
+  margin: 0;
+  font: inherit;
+}
+
+.controls {
+  display: flex;
+  gap: 2px;
+}
+
+.control {
+  width: 18px;
+  height: 16px;
+  background: #c3c3c3;
+  color: #111111;
+  border: 1px solid;
+  border-color: #ffffff #1a1a1a #1a1a1a #ffffff;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: center;
+}

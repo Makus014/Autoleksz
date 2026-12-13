@@ -1,0 +1,33 @@
+/* Small retro window around a project screenshot. */
+.frame {
+  margin: 14px 0 0 0;
+  background: #c3c3c3;
+  border: 2px solid;
+  border-color: #ffffff #1a1a1a #1a1a1a #ffffff;
+  box-shadow: inset -1px -1px #808080;
+  padding: 3px;
+}
+
+.titleBar {
+  background: linear-gradient(90deg, #0b2a7a, #3a6fc4);
+  color: #ffffff;
+  padding: 2px 8px;
+  font-family: var(--font-pixel), Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.shot {
+  display: block;
+  margin-top: 3px;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  line-height: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}

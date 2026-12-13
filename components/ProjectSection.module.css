@@ -1,0 +1,91 @@
+.project {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-pixel), Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.meta {
+  margin: 4px 0 0 0;
+  color: #3d3d3d;
+  font-size: 13px;
+}
+
+/* Button-style link to the live site, under the screenshot. Same bevel as the About buttons. */
+.site {
+  margin: 10px 0 0 0;
+  display: flex;
+}
+
+.siteButton {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  color: #111111;
+  text-decoration: none;
+  background: #c3c3c3;
+  border: 2px solid;
+  border-color: #ffffff #1a1a1a #1a1a1a #ffffff;
+  box-shadow: inset -1px -1px #808080;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+.body > p {
+  margin: 10px 0 0 0;
+}
+
+/* A paragraph that follows the flow diagram (the only div in a project body). */
+.body > div + p {
+  margin-top: 14px;
+}
+
+.stack {
+  margin: 12px 0 0 0;
+  background: #c3c3c3;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  padding: 6px 10px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+}
+
+.link {
+  margin-top: 10px;
+}
+
+/* Compact variant used for the archive grid. */
+.card {
+  background: #ffffff;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  padding: 14px 16px;
+  gap: 6px;
+}
+
+.card .title {
+  font-size: 19px;
+}
+
+.card .meta {
+  margin: 0;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+}
+
+.card .body > p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.card .link {
+  margin-top: auto;
+  font-size: 14px;
+}
