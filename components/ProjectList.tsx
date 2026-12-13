@@ -17,6 +17,18 @@ export function ProjectList({ projects, headingLevel }: { projects: Project[]; h
             meta={project.meta}
             stack={project.stack}
             link={project.link}
+            url={project.url}
+            urlLabel={project.urlLabel}
+            image={
+              project.image && project.imageAlt && project.imageWidth && project.imageHeight
+                ? {
+                    src: project.image,
+                    alt: project.imageAlt,
+                    width: project.imageWidth,
+                    height: project.imageHeight,
+                  }
+                : undefined
+            }
           >
             {project.content}
           </ProjectSection>

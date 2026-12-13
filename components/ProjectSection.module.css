@@ -17,6 +17,11 @@
   font-size: 13px;
 }
 
+.site {
+  margin: 6px 0 0 0;
+  font-size: 14px;
+}
+
 .body > p {
   margin: 10px 0 0 0;
 }

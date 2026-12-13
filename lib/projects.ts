@@ -17,6 +17,15 @@ export type ProjectFrontmatter = {
   stack?: string[];
   section: ProjectSectionName;
   link?: { label: string; href: string };
+  /** Live site. Shown as a text link under the meta line, and wraps the screenshot. */
+  url?: string;
+  /** Text of the url link and the screenshot title bar. Defaults to the url without protocol. */
+  urlLabel?: string;
+  /** Screenshot path under public/ (for example /projects/name.png). Needs imageAlt, imageWidth, imageHeight. */
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
 };
 
 export type Project = ProjectFrontmatter & {
@@ -44,6 +53,23 @@ function assertFrontmatter(slug: string, fm: Partial<ProjectFrontmatter>): Proje
   }
   if (fm.link !== undefined && (typeof fm.link?.label !== 'string' || typeof fm.link?.href !== 'string')) {
     throw new Error(`${where}: frontmatter "link" needs "label" and "href"`);
+  }
+  if (fm.url !== undefined && typeof fm.url !== 'string') {
+    throw new Error(`${where}: frontmatter "url" must be a string`);
+  }
+  if (fm.urlLabel !== undefined && typeof fm.urlLabel !== 'string') {
+    throw new Error(`${where}: frontmatter "urlLabel" must be a string`);
+  }
+  if (fm.image !== undefined) {
+    if (
+      typeof fm.image !== 'string' ||
+      typeof fm.imageAlt !== 'string' ||
+      fm.imageAlt === '' ||
+      typeof fm.imageWidth !== 'number' ||
+      typeof fm.imageHeight !== 'number'
+    ) {
+      throw new Error(`${where}: frontmatter "image" needs "imageAlt", "imageWidth" and "imageHeight"`);
+    }
   }
   return fm as ProjectFrontmatter;
 }
