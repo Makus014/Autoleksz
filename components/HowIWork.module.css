@@ -117,7 +117,7 @@
 .land {
   display: block;
   line-height: 0;
-  animation: bump 0.4s steps(1) infinite;
+  animation: bump 2.8s steps(1) infinite;
 }
 
 /* One sheet in flight: 2.4s flight (0 to 85% of 2.8s), then 0.4s pause with the sheet hidden. */
@@ -225,10 +225,16 @@
 }
 
 @keyframes bump {
-  0% {
+  0%,
+  85% {
+    transform: translateY(0);
+  }
+  85.01%,
+  92% {
     transform: translateY(-2px);
   }
-  35% {
+  92.01%,
+  100% {
     transform: translateY(0);
   }
 }
