@@ -18,24 +18,6 @@ export default function BeforeThatPage() {
           including manual registration for over 600 participants.
         </TimelineRow>
         <TimelineRow
-          date="Sep 2024 – Mar 2025"
-          role="Software Developer"
-          org="DSAM Tech Hub Trading LLC | Dahabshiil Electronics"
-        >
-          Designed and deployed a retail application end to end as its software architect: a
-          Flutter app for Android and iOS and a WordPress site, connected through secure APIs.
-        </TimelineRow>
-        <TimelineRow
-          date="Feb 2023 – Aug 2023"
-          role="Android Developer"
-          org="Apex Computer Solution Co. L.L.C."
-        >
-          Built an integrated testing environment that connects to the main Android payment
-          application through explicit intents (
-          <a href="https://sway.cloud.microsoft/MuXszcRinWn2pLSR?ref=Link">Chreq</a>), and
-          AmountHelper, a reusable component for amount entry and currency detection.
-        </TimelineRow>
-        <TimelineRow
           date="2021 – 2024"
           role="BSc (Hons) Creative Computing"
           org="Bath Spa University, UK"
