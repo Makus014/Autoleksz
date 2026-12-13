@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light;
+  --font-display: var(--font-pixel), Tahoma, sans-serif;
+  --teal: #2f7f7d;
+  --grey: #c3c3c3;
+  --ink: #111111;
+  --muted: #3d3d3d;
+  --link: #0000ee;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: #2f7f7d;
+  color: #111111;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #2f7f7d;
+  color: #111111;
+  font-family: Tahoma, Verdana, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+a {
+  color: #0000ee;
+}
+
+:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: 2px;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.desktop {
+  flex: 1 0 auto;
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.pair > .tools {
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+.pair > .contact {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.rule {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #ffffff;
+}
+
+.fieldsets {
+  padding: 12px 14px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.fieldsets fieldset {
+  margin: 0;
+  min-width: 0;
+  border: 2px groove #f2f2f2;
+  padding: 4px 12px 10px 12px;
+}
+
+.fieldsets legend {
+  padding: 0 4px;
+}
+
+.fields {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.field > span:last-child {
+  background: #ffffff;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+}

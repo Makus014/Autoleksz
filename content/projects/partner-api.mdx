@@ -1,0 +1,10 @@
+---
+title: Partner API
+meta: Integration for Acquire Talent · Onboardly
+order: 2
+section: work
+---
+
+A REST API that connects Acquire Talent's Aura platform to Onboardly, so their recruiters run candidate onboarding from inside their own system. It covers creating and starting candidates, tracking progress, downloading checked documents and the compliance pack, managing references, sending WhatsApp messages, and letting a recruiter take over a chat.
+
+It is safe to retry. API keys are scoped to each agency, idempotency keys are required so a repeated request never creates a duplicate candidate, each key is rate limited, and every error has the same format. The public docs are generated from the route code and ship with a Postman collection, and a contract test suite runs against the live API after every change.

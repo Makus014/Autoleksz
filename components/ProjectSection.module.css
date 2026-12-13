@@ -1,0 +1,47 @@
+.project {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.meta {
+  margin: 4px 0 0 0;
+  color: #3d3d3d;
+  font-size: 13px;
+}
+
+.body > p {
+  margin: 10px 0 0 0;
+}
+
+/* A paragraph that follows the flow diagram block. */
+.body > div + p {
+  margin-top: 14px;
+}
+
+
+.body > .todo {
+  margin: 8px 0 0 0;
+  color: #3d3d3d;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+}
+
+.stack {
+  margin: 12px 0 0 0;
+  background: #c3c3c3;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  padding: 6px 10px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+}

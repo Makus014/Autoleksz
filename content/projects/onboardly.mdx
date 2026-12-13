@@ -1,0 +1,26 @@
+---
+title: Onboardly
+meta: Lead Engineer · Horizon Consultancy · March 2026 – present · Remote
+order: 1
+section: work
+stack:
+  - Next.js
+  - TypeScript
+  - XState
+  - Supabase (Postgres)
+  - Twilio
+  - OpenAI
+  - Mindee
+  - Resend
+  - AWS S3
+  - Stripe
+  - Vercel
+---
+
+A WhatsApp platform that collects candidate compliance documents (DBS, Right to Work, HCPC, references, training certificates), checks them with OCR and AI, and produces a compliance pack PDF. I designed and built it, and wrote the architecture, documentation and delivery plan for the whole process, from first contact to the finished pack.
+
+<FlowDiagram />
+
+The conversation runs as an XState state machine, with OpenAI interpreting what candidates write. It gets consent before anything else, asks for one document at a time, answers candidate questions, and passes the chat to a recruiter and back. Reference requests go out by email, personal email addresses are flagged, and referees are chased until they reply. An hourly chase sweep sends WhatsApp reminders through Meta-approved templates, at the frequency each consultant chooses.
+
+It follows GDPR and Meta/Twilio WhatsApp rules: consent records, an audit log of every action, data erasure, template-only messages outside the 24-hour window, and opt-out handling. Releases move from develop to staging to production, with test-gated merges and rollback.
