@@ -17,27 +17,6 @@
   font-size: 13px;
 }
 
-/* Button-style link to the live site, under the screenshot. Same bevel as the About buttons. */
-.site {
-  margin: 10px 0 0 0;
-  display: flex;
-}
-
-.siteButton {
-  display: inline-flex;
-  align-items: center;
-  box-sizing: border-box;
-  min-height: 44px;
-  color: #111111;
-  text-decoration: none;
-  background: #c3c3c3;
-  border: 2px solid;
-  border-color: #ffffff #1a1a1a #1a1a1a #ffffff;
-  box-shadow: inset -1px -1px #808080;
-  padding: 6px 16px;
-  font-size: 14px;
-}
-
 .body > p {
   margin: 10px 0 0 0;
 }
