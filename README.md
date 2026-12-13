@@ -51,7 +51,7 @@ Frontmatter fields:
 | `title`   | yes      | Project name, shown as the heading.                                                                                                                                      |
 | `section` | yes      | `work` (the Work page), `side` (the "Things I'm building on the side" window on Side projects) or `archive` (a card in "Archive – older projects" on Side projects).     |
 | `order`   | yes      | Number. Projects sort ascending within their section.                                                                                                                    |
-| `meta`    | no       | The grey line under the heading.                                                                                                                                         |
+| `meta`    | no       | The grey line under the heading. Leave it out to show no line.                                                                                                                                        |
 | `stack`   | no       | List of technologies, shown as a monospace line under the text.                                                                                                          |
 | `link`    | no       | A link shown under the text, with `label` and `href` keys (used by archive cards such as "Read more").                                                                   |
 | `url`     | no       | Live site. Shown as a text link right under the `meta` line, and it also wraps the screenshot.                                                                           |
