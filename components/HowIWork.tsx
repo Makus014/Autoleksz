@@ -5,55 +5,82 @@ import styles from './HowIWork.module.css';
 
 const STAGES = [
   'Plan',
-  'Research',
-  'Gather',
+  'Requirements gathering',
   'Architect',
-  'Requirements',
   'MVP',
   'Test',
   'UAT',
   'Production',
 ] as const;
 
-const LAST = STAGES.length - 1;
-const STEP_MS = 1500;
-const DONE_HOLD_MS = 2000;
+const COUNT = STAGES.length;
+const LAST = COUNT - 1;
+const STAGE_MS = 5000;
+const TOTAL_MS = STAGE_MS * COUNT; // 35000
+const DONE_HOLD_MS = 3000;
+const TICK_MS = 250;
+const FAKE_ESTIMATE_MS = 2000; // XP nod: "About 2 minutes remaining" at the start of each run
+const BLOCKS = 24;
+const BLOCKS_COMPACT = 20;
 
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+const NARROW = '(max-width: 599.98px)';
 
-function subscribeReducedMotion(onChange: () => void) {
-  const query = window.matchMedia(REDUCED_MOTION);
-  query.addEventListener('change', onChange);
-  return () => query.removeEventListener('change', onChange);
-}
-
-function usePrefersReducedMotion(): boolean {
+function useMedia(query: string, server: boolean): boolean {
   return useSyncExternalStore(
-    subscribeReducedMotion,
-    () => window.matchMedia(REDUCED_MOTION).matches,
-    () => false,
+    (onChange) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => server,
   );
 }
 
 /**
- * Drives the copy dialog. `step` is the index of the stage being copied from (0 to 7); 8 is the
- * done state ("Copied 9 of 9"), held for 2s before the loop restarts. Under reduced motion it is
- * the done state and no timer is started.
+ * Elapsed ms of the current run (0 to TOTAL_MS). Measured with Date.now() deltas from the run
+ * start, so a throttled background tab cannot desync it. Under reduced motion it is the complete
+ * state and no interval runs. Only the layout that is actually visible (phone below 600px,
+ * desktop above) runs the interval; both home layouts are mounted.
  */
-function useStep(): number {
-  const reduce = usePrefersReducedMotion();
-  const [step, setStep] = useState(0);
+function useElapsed(compact: boolean): number {
+  const reduce = useMedia(REDUCED_MOTION, false);
+  const narrow = useMedia(NARROW, false);
+  const visible = narrow === compact;
+  const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
-    if (reduce) return;
-    const timer = setTimeout(
-      () => setStep((s) => (s === LAST ? 0 : s + 1)),
-      step === LAST ? DONE_HOLD_MS : STEP_MS,
-    );
-    return () => clearTimeout(timer);
-  }, [reduce, step]);
+    if (reduce || !visible) return;
+    let start = Date.now();
+    const timer = setInterval(() => {
+      let delta = Date.now() - start;
+      if (delta >= TOTAL_MS + DONE_HOLD_MS) {
+        start = Date.now();
+        delta = 0;
+      }
+      setElapsed(Math.min(delta, TOTAL_MS));
+    }, TICK_MS);
+    return () => clearInterval(timer);
+  }, [reduce, visible]);
 
-  return reduce ? LAST : step;
+  return reduce ? TOTAL_MS : elapsed;
+}
+
+/**
+ * Stage i (0 to 6) shows the transition "From STAGES[i-1] to STAGES[i]". Stage 0 has no previous
+ * stage, so it shows the first transition, Plan to Requirements gathering.
+ */
+function transition(i: number): { from: string; to: string } {
+  const to = Math.max(i, 1);
+  return { from: STAGES[to - 1], to: STAGES[to] };
+}
+
+function remainingText(elapsed: number): string {
+  if (elapsed < FAKE_ESTIMATE_MS) return 'About 2 minutes remaining';
+  const left = TOTAL_MS - elapsed;
+  const secs = left < 10000 ? Math.ceil(left / 1000) : Math.ceil(left / 5000) * 5;
+  return `About ${secs} seconds remaining`;
 }
 
 const PAPER = (
@@ -116,20 +143,20 @@ function Box() {
 }
 
 /**
- * The animated "How I work" copy dialog: paper flies between two folders while the stage text and
- * 9-block bar advance every 1.5s, then "Copied 9 of 9" holds for 2s and the loop restarts.
+ * The animated "How I work" copy dialog in the Windows XP copy-dialog style: one sheet of paper
+ * flies between two folders while a segmented green bar fills over 35s (7 stages, 5s each), then
+ * "Copied 7 of 7" holds for 3s and the loop restarts.
  * Used by the desktop home (full) and the phone home (`compact`, stage list behind a toggle).
  */
 export default function HowIWork({ compact = false, id }: { compact?: boolean; id: string }) {
-  const step = useStep();
+  const elapsed = useElapsed(compact);
   const [open, setOpen] = useState(false);
 
-  const done = step === LAST;
-  const filled = done ? STAGES.length : step + 1;
-  const secondsLeft = Math.ceil((LAST - step) * 1.5);
-  const status = done
-    ? 'Copied 9 of 9'
-    : `Copying '${STAGES[step]}' to '${STAGES[step + 1]}'…`;
+  const done = elapsed >= TOTAL_MS;
+  const stage = Math.min(LAST, Math.floor(elapsed / STAGE_MS));
+  const blocks = compact ? BLOCKS_COMPACT : BLOCKS;
+  const filled = done ? blocks : Math.floor((elapsed / TOTAL_MS) * blocks);
+  const { from, to } = transition(stage);
   const showList = !compact || open;
   const listId = `${id}-stages`;
 
@@ -170,27 +197,28 @@ export default function HowIWork({ compact = false, id }: { compact?: boolean; i
             <span className={styles.sheet}>
               <span className={styles.sheetIn}>{PAPER}</span>
             </span>
-            <span className={`${styles.sheet} ${styles.sheetB}`}>
-              <span className={styles.sheetIn}>{PAPER}</span>
-            </span>
-            <span className={`${styles.sheet} ${styles.sheetC}`}>
-              <span className={styles.sheetIn}>{PAPER}</span>
-            </span>
           </div>
-          <p aria-live="polite" className={styles.status}>
-            {status}
-          </p>
+          <div aria-live="polite" className={styles.status}>
+            {done ? (
+              <p className={styles.line}>Copied 7 of 7</p>
+            ) : (
+              <>
+                <p className={styles.line}>{`'${to}'`}</p>
+                <p className={styles.line}>{`From '${from}' to '${to}'`}</p>
+              </>
+            )}
+          </div>
           <div aria-hidden="true" className={styles.bar}>
-            {STAGES.map((name, i) => (
+            {Array.from({ length: blocks }, (_, i) => (
               <span
-                key={name}
+                key={i}
                 className={i < filled ? `${styles.block} ${styles.blockOn}` : styles.block}
               />
             ))}
           </div>
           <div className={styles.meta}>
-            <span>{`Stage ${done ? 9 : step + 1} of 9`}</span>
-            <span>{done ? 'Done' : `About ${secondsLeft} seconds remaining`}</span>
+            <span>{`Stage ${done ? COUNT : stage + 1} of ${COUNT}`}</span>
+            <span>{done ? 'Done' : remainingText(elapsed)}</span>
           </div>
           {compact ? (
             <button
@@ -199,7 +227,7 @@ export default function HowIWork({ compact = false, id }: { compact?: boolean; i
               aria-expanded={open}
               onClick={() => setOpen((o) => !o)}
             >
-              {open ? 'Hide stages' : 'Show all 9 stages'}
+              {open ? 'Hide stages' : 'Show all 7 stages'}
             </button>
           ) : (
             <div className={styles.cancelRow}>
@@ -213,8 +241,8 @@ export default function HowIWork({ compact = false, id }: { compact?: boolean; i
           <div id={listId} className={compact ? styles.listBoxCompact : styles.listBox}>
             <ol className={styles.list}>
               {STAGES.map((name, i) => {
-                const current = !done && i === step + 1;
-                const ticked = done || i <= step;
+                const current = !done && i === stage;
+                const ticked = done || i < stage;
                 return (
                   <li
                     key={name}
