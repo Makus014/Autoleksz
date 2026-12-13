@@ -47,7 +47,26 @@
 }
 
 @media (max-width: 600px) {
+  .taskbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .taskbar > * {
+    flex: none;
+    white-space: nowrap;
+  }
+
   .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* The phone home screen has its own soft keys. */
+@media (max-width: 599.98px) {
+  .phoneHidden {
     display: none;
   }
 }

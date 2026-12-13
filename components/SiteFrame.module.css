@@ -1,0 +1,46 @@
+.desktop {
+  background: #2f7f7d;
+  color: #111111;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1 0 auto;
+  width: 100%;
+  padding: 48px 32px 72px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: 20px 10px 64px 10px;
+    gap: 20px;
+  }
+}
+
+/* The home page starts closer to the top bar than other pages. */
+.home .main {
+  padding-top: 32px;
+}
+
+@media (max-width: 600px) {
+  .home .main {
+    padding-top: 16px;
+  }
+}
+
+/* Below 600px the home page is a full-bleed phone screen: no page padding, no roaming pet. */
+@media (max-width: 599.98px) {
+  .home .main {
+    padding: 0;
+    gap: 0;
+  }
+
+  .home .pet {
+    display: none;
+  }
+}

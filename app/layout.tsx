@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Pixelify_Sans } from 'next/font/google';
-import Header from '@/components/Header';
-import Pet from '@/components/Pet';
-import Taskbar from '@/components/Taskbar';
-import styles from './layout.module.css';
+import SiteFrame from '@/components/SiteFrame';
 import './globals.css';
 
 const pixel = Pixelify_Sans({
@@ -52,12 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={pixel.variable}>
       <body>
-        <div className={styles.desktop}>
-          <Pet />
-          <Header />
-          <main className={styles.main}>{children}</main>
-          <Taskbar />
-        </div>
+        <SiteFrame>{children}</SiteFrame>
       </body>
     </html>
   );
