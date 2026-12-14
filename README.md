@@ -84,3 +84,11 @@ The text of the other pages (About, Before that, Tools, Contact) lives in `compo
 2. Framework preset: Next.js. Build command `npm run build`. Because `next.config.mjs` sets
    `output: 'export'`, Vercel serves the static export, and no environment variables are needed.
 3. Once a domain exists, set it in `metadataBase` in `app/layout.tsx`.
+
+## Deploy to GitHub Pages
+
+Every push to `main` builds the static export and publishes it automatically
+(`.github/workflows/pages.yml`) at https://makus014.github.io/Autoleksz/. The workflow sets
+`PAGES_BASE_PATH=/Autoleksz`, which `next.config.mjs` turns into `basePath` and `assetPrefix`.
+Public assets go through `withBase()` in `lib/asset.ts`. Without that variable (local dev, Vercel)
+the site is served at `/` as before.

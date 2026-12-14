@@ -1,5 +1,6 @@
 'use client';
 
+import { withBase } from '@/lib/asset';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useSyncExternalStore } from 'react';
@@ -79,7 +80,7 @@ export default function HomePhone() {
         <div className={styles.owner}>
           <div className={styles.portrait}>
             <Image
-              src="/portrait.jpg"
+              src={withBase('/portrait.jpg')}
               alt={PORTRAIT_ALT}
               width={1066}
               height={1599}

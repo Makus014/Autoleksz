@@ -18,9 +18,11 @@ const portraitAlt = 'Marcus Tadili in a dark suit and purple tie, arms crossed';
 // TODO: no domain yet. Replace with the real site URL once one exists; until then
 // the Vercel production URL (when set at build time) or localhost is used so the
 // Open Graph and Twitter image URLs resolve.
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : 'http://localhost:3000';
+const siteUrl = process.env.PAGES_BASE_PATH
+  ? `https://makus014.github.io${process.env.PAGES_BASE_PATH}`
+  : process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:3000';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
