@@ -13,10 +13,14 @@ export function ProjectList({ projects, headingLevel }: { projects: Project[]; h
           {i > 0 && <hr className={styles.rule} />}
           <ProjectSection
             title={project.title}
+            slug={project.slug}
             headingLevel={headingLevel}
             meta={project.meta}
             stack={project.stack}
             link={project.link}
+            images={project.images}
+            logo={project.logo}
+            video={project.video}
             url={project.url}
             urlLabel={project.urlLabel}
             adTagline={project.adTagline}
@@ -38,26 +42,5 @@ export function ProjectList({ projects, headingLevel }: { projects: Project[]; h
         </Fragment>
       ))}
     </Panel>
-  );
-}
-
-/** Three-column grid of compact project cards (one column on narrow screens). */
-export function ProjectGrid({ projects, headingLevel }: { projects: Project[]; headingLevel: 2 | 3 }) {
-  return (
-    <div className={styles.grid}>
-      {projects.map((project) => (
-        <ProjectSection
-          key={project.slug}
-          variant="card"
-          title={project.title}
-          headingLevel={headingLevel}
-          meta={project.meta}
-          stack={project.stack}
-          link={project.link}
-        >
-          {project.content}
-        </ProjectSection>
-      ))}
-    </div>
   );
 }
