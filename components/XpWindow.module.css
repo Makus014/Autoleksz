@@ -1,0 +1,131 @@
+/* A window on the XP desktop (home, 600px and wider). Ported from the approved design. */
+.win {
+  position: absolute;
+  max-width: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: #c3c3c3;
+  border: 3px solid #0a246a;
+  border-top: 0;
+  border-radius: 9px 9px 0 0;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.inactive {
+  border-color: #6f8fc9;
+}
+
+.minimized {
+  display: none;
+}
+
+.maximized {
+  border-radius: 0;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  flex: none;
+  box-sizing: border-box;
+  padding: 0 4px 0 6px;
+  margin: 0 -3px;
+  color: #ffffff;
+  font-family: var(--font-pixel), Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 7px 7px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(90deg, #0a246a, #3a6fc4);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.inactive .title {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(90deg, #6b7fa8, #9db4dc);
+}
+
+.maximized .title {
+  border-radius: 0;
+  cursor: default;
+}
+
+.titleText {
+  margin: 0;
+  font: inherit;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 1px 1px #0a246a;
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  line-height: 0;
+}
+
+.buttons {
+  display: flex;
+  gap: 2px;
+  flex: none;
+}
+
+.button {
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.blue {
+  background: linear-gradient(180deg, #78a8f5, #2a62d0 60%, #1d4fb8);
+}
+
+.red {
+  background: linear-gradient(180deg, #f09a80, #d2492a 60%, #b3260f);
+}
+
+.button:hover {
+  filter: brightness(1.12);
+}
+
+.button:active {
+  filter: brightness(0.85);
+}
+
+.button:focus-visible {
+  outline: 2px dotted #ffffff;
+  outline-offset: 1px;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: #c3c3c3;
+}
+
+.fill {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}

@@ -6,6 +6,12 @@
   overflow: hidden;
 }
 
+/* Roams inside the home desktop: above its icons (z 1), below its windows (z 11 and up). */
+.contained {
+  position: absolute;
+  z-index: 2;
+}
+
 .pet {
   position: absolute;
   left: 18%;

@@ -66,8 +66,9 @@ The Markdown body is the description, and links inside it work as normal Markdow
 components are available inside project files: `<FlowDiagram />` (the Onboardly flow diagram) and
 `<Todo>text</Todo>` (a visible placeholder line).
 
-The text of the other pages (About, Before that, Tools, Contact) lives in `components/About.tsx` and
-`app/<page>/page.tsx`.
+The text of the other pages (About, Before that, Tools, Contact) lives in `components/HomeDesktop.tsx`
+(About) and `components/<Page>Content.tsx`. Each `<Page>Content` component is used by its route
+(`app/<page>/page.tsx`) and, with `embedded`, by the matching tab of the home desktop's Explorer window.
 
 ## Site details
 
@@ -75,6 +76,10 @@ The text of the other pages (About, Before that, Tools, Contact) lives in `compo
   `app/layout.tsx` and each `app/<page>/page.tsx`.
 - `metadataBase` in `app/layout.tsx` is a placeholder until there is a domain (see the TODO there).
 - The phone menu, taskbar and active-page state come from `lib/nav.ts`.
+- From 600px up the home page is an XP desktop (`components/HomeDesktop.tsx`): draggable windows
+  whose state (`components/DesktopProvider.tsx`) is shared with the XP taskbar and Start menu
+  (`components/XpTaskbar.tsx`) that appear on every route. Page ids, addresses and routes of the
+  Explorer tabs are in `lib/desktop.ts`.
 - The roaming dog is decoration drawn with CSS only (`components/Pet.tsx`). It stops moving when the
   visitor prefers reduced motion.
 

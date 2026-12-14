@@ -147,8 +147,17 @@ function Box() {
  * flies between two folders while a segmented green bar fills over 35s (7 stages, 5s each), then
  * "Copied 7 of 7" holds for 3s and the loop restarts.
  * Used by the desktop home (full) and the phone home (`compact`, stage list behind a toggle).
+ * `bare` renders only the body, for a host that supplies the window chrome (the XP desktop window).
  */
-export default function HowIWork({ compact = false, id }: { compact?: boolean; id: string }) {
+export default function HowIWork({
+  compact = false,
+  bare = false,
+  id,
+}: {
+  compact?: boolean;
+  bare?: boolean;
+  id: string;
+}) {
   const elapsed = useElapsed(compact);
   const [open, setOpen] = useState(false);
 
@@ -160,13 +169,15 @@ export default function HowIWork({ compact = false, id }: { compact?: boolean; i
   const showList = !compact || open;
   const listId = `${id}-stages`;
 
+  const Root = bare ? 'div' : 'section';
+
   return (
-    <section
+    <Root
       id={id}
-      aria-labelledby={`${id}-title`}
-      className={compact ? `${styles.window} ${styles.compact}` : styles.window}
+      aria-labelledby={bare ? undefined : `${id}-title`}
+      className={bare ? undefined : compact ? `${styles.window} ${styles.compact}` : styles.window}
     >
-      {compact ? (
+      {bare ? null : compact ? (
         <div className={styles.titlebarCompact}>
           <h2 id={`${id}-title`} className={styles.titleHeading}>
             How I work
@@ -257,6 +268,6 @@ export default function HowIWork({ compact = false, id }: { compact?: boolean; i
           </div>
         )}
       </div>
-    </section>
+    </Root>
   );
 }

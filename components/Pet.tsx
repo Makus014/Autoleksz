@@ -89,10 +89,14 @@ function Pixels({ rects }: { rects: Rect[] }) {
   );
 }
 
-/** Decorative roaming Shih Tzu. Pure CSS animation, hidden from assistive tech, still under reduced motion. */
-export default function Pet() {
+/**
+ * Decorative roaming Shih Tzu. Pure CSS animation, hidden from assistive tech, still under reduced
+ * motion. `contained` roams inside its positioned parent (the home desktop, under the windows)
+ * instead of the whole viewport.
+ */
+export default function Pet({ contained = false }: { contained?: boolean }) {
   return (
-    <div aria-hidden="true" className={styles.layer}>
+    <div aria-hidden="true" className={contained ? `${styles.layer} ${styles.contained}` : styles.layer}>
       <div className={styles.pet}>
         <div className={styles.face}>
           <svg

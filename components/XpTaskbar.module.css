@@ -1,0 +1,276 @@
+/* XP taskbar: every route, 600px and wider. Below that the phone layouts apply. */
+.taskbar {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .taskbar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    flex: none;
+    height: 40px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    font-family: Tahoma, Verdana, 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #5b9bf5 0%, #3f8cf3 6%, #245edb 18%, #245edb 85%, #1941a5 100%);
+    border-top: 1px solid #8cb8f8;
+  }
+}
+
+/* Click-away layer for the open Start menu: below the taskbar's own content, above the page. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: transparent;
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 22px 0 12px;
+  border: 0;
+  border-radius: 0 14px 14px 0;
+  color: #ffffff;
+  background: linear-gradient(180deg, #5fd35f 0%, #3c9a3c 45%, #35892f 100%);
+  font-family: 'Trebuchet MS', Tahoma, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 21px;
+  text-shadow: 1px 1px 2px #1c5a1c;
+  cursor: pointer;
+  box-shadow:
+    inset -2px 0 3px rgba(0, 0, 0, 0.3),
+    inset 0 2px 2px rgba(255, 255, 255, 0.35);
+}
+
+.startOpen {
+  background: linear-gradient(180deg, #2f7a2f, #3c9a3c 50%, #2f7a2f);
+}
+
+.start:focus-visible,
+.quickLink:focus-visible,
+.task:focus-visible {
+  outline: 2px dotted #ffffff;
+  outline-offset: 1px;
+}
+
+.quick {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  height: 30px;
+  padding: 0 8px;
+  margin-left: 6px;
+  border-right: 1px solid #1941a5;
+  box-shadow: 1px 0 #5b9bf5;
+}
+
+.quickLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+}
+
+.quickLink:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.tasks {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  flex: 0 1 160px;
+  gap: 6px;
+  min-width: 60px;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  border: 1px solid #0c3a9a;
+  border-radius: 4px;
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+  background: linear-gradient(180deg, #6aa4f8, #3c81f3 40%, #2f6fe0);
+  box-shadow: inset 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.taskPressed {
+  background: linear-gradient(180deg, #1b45a8, #2a62d0);
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.taskTitle {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tray {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 12px 0 10px;
+  background: linear-gradient(180deg, #1290e8, #0f6fd0 20%, #0b5bc0);
+  border-left: 1px solid #0c3a9a;
+  box-shadow: inset 1px 0 2px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+}
+
+.trayIcons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.clock {
+  min-width: 40px;
+  text-align: right;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Start menu. */
+.menu {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  z-index: 1;
+  width: 400px;
+  max-width: 100vw;
+  box-sizing: border-box;
+  border: 2px solid #0a3fc0;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 3px -2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.menuHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  color: #ffffff;
+  background: linear-gradient(180deg, #3f8cf3, #1b4fb8);
+  font-family: var(--font-pixel), Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  text-shadow: 1px 1px #0a246a;
+}
+
+.menuPortrait {
+  display: block;
+  width: 40px;
+  height: 50px;
+  flex: none;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: 50% 16%;
+}
+
+.menuCols {
+  display: flex;
+  border-top: 2px solid #f09a50;
+}
+
+.menuLeft,
+.menuRight {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 6px 0;
+}
+
+.menuLeft {
+  background: #ffffff;
+}
+
+.menuRight {
+  background: #d3e5fa;
+  border-left: 1px solid #95bdee;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: #111111;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menuItem:hover,
+.menuItem:focus-visible {
+  background: #316ac5;
+  color: #ffffff;
+  outline: none;
+}
+
+.menuRightItem {
+  font-weight: 700;
+  color: #0a246a;
+}
+
+.menuIcon {
+  display: block;
+  line-height: 0;
+}
+
+.menuSep {
+  display: block;
+  height: 1px;
+  margin: 4px 10px;
+  background: #c3c3c3;
+}
+
+.menuFoot {
+  height: 10px;
+  background: linear-gradient(180deg, #3f8cf3, #1b4fb8);
+}

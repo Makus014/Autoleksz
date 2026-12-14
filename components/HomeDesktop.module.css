@@ -1,11 +1,11 @@
-/* Desktop home. Hidden below 600px, where HomePhone takes over. */
+/* Desktop home (XP desktop). Hidden below 600px, where HomePhone takes over. */
 .root {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 0;
+  min-height: 0;
   width: 100%;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 24px;
+  overflow: hidden;
 }
 
 @media (max-width: 599.98px) {
@@ -14,95 +14,72 @@
   }
 }
 
+/* Click on the bare desktop to deselect the icons. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Icons fill a column from the top; when the desktop is short they continue in a second column. */
 .icons {
-  flex: 0 0 96px;
-  min-width: 0;
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  bottom: 10px;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  gap: 6px;
 }
 
 .icon {
-  width: 100%;
+  width: 92px;
   min-height: 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
   padding: 4px;
+  margin: 0;
+  border: 0;
+  background: transparent;
   color: #ffffff;
   text-decoration: none;
+  font: inherit;
   font-size: 13px;
   line-height: 1.25;
   text-align: center;
-}
-
-.iconLabel {
-  padding: 1px 4px;
+  cursor: default;
 }
 
 .icon:focus-visible {
-  outline: none;
+  outline: 1px dotted #ffffff;
+  outline-offset: 0;
 }
 
-.icon:hover .iconLabel,
-.icon:focus-visible .iconLabel {
-  background: #0b2a7a;
+.iconGlyph {
+  display: block;
+  line-height: 0;
 }
 
-.icon:hover svg,
-.icon:focus-visible svg {
+.iconGlyphSelected {
   outline: 1px dotted #ffffff;
   outline-offset: 2px;
 }
 
-.window {
-  flex: 1 1 520px;
-  min-width: 0;
-  background: #c3c3c3;
-  border: 2px solid;
-  border-color: #ffffff #1a1a1a #1a1a1a #ffffff;
-  box-shadow:
-    inset -1px -1px #808080,
-    inset 1px 1px #dfdfdf;
-  padding: 3px;
+.iconLabel {
+  padding: 1px 4px;
+  text-shadow: 1px 1px #000000;
 }
 
-.titlebar {
-  background: linear-gradient(90deg, #0b2a7a, #3a6fc4);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 3px 4px 3px 8px;
-  font-family: var(--font-pixel), Tahoma, sans-serif;
-  font-weight: 700;
-  font-size: 15px;
+.iconLabelSelected {
+  background: #0b2a7a;
 }
 
-.title {
-  margin: 0;
-  font: inherit;
-}
-
-.controls {
-  display: flex;
-  gap: 2px;
-}
-
-.control {
-  width: 18px;
-  height: 16px;
-  background: #c3c3c3;
-  color: #111111;
-  border: 1px solid;
-  border-color: #ffffff #1a1a1a #1a1a1a #ffffff;
-  font-size: 11px;
-  line-height: 14px;
-  text-align: center;
-}
-
-.windowBody {
+/* System Properties window body. */
+.aboutBody {
   padding: 10px 8px 8px 8px;
 }
 
@@ -195,9 +172,15 @@
   color: #3d3d3d;
 }
 
-.side {
-  flex: 1 1 300px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
+/* Home tab in the Explorer. */
+.homeTab {
+  padding: 14px;
+}
+
+.homeName {
+  margin: 0;
+  font-family: var(--font-pixel), Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
 }
