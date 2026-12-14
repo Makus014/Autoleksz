@@ -56,7 +56,6 @@
 
 .maximized .title {
   border-radius: 0;
-  cursor: default;
 }
 
 .titleText {
@@ -128,4 +127,39 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+
+/*
+ * Keyboard-only snap buttons. They take no room and are invisible until one has keyboard focus, so
+ * the title bar looks exactly as before for pointer users. They stay real, focusable buttons.
+ */
+.snapKeys {
+  display: flex;
+  flex: none;
+  margin-right: -2px;
+}
+
+.snapKey {
+  width: 0;
+  height: 22px;
+  box-sizing: border-box;
+  flex: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.snapKey:focus-visible {
+  width: 22px;
+  margin-right: 2px;
+  border: 1px solid #ffffff;
+  opacity: 1;
+  outline: 2px dotted #ffffff;
+  outline-offset: 1px;
 }

@@ -1,8 +1,8 @@
 'use client';
 
 import { useRef } from 'react';
-import type { PointerEvent, ReactNode } from 'react';
-import type { WindowId } from '@/lib/desktop';
+import type { MouseEvent, PointerEvent, ReactNode } from 'react';
+import type { Rect, Snap, WindowId } from '@/lib/desktop';
 import { activeWindowId, useDesktop } from './DesktopProvider';
 import { ControlGlyph } from './PixelIcons';
 import styles from './XpWindow.module.css';
@@ -23,12 +23,21 @@ type XpWindowProps = {
   children: ReactNode;
 };
 
-type Drag = { px: number; py: number; ox: number; oy: number; maxX: number; maxY: number };
+/** Half-filled window glyph for the keyboard snap buttons. */
+function SnapGlyph({ side }: { side: 'left' | 'right' }) {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" shapeRendering="crispEdges">
+      <rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="#ffffff" />
+      <rect x={side === 'left' ? 2 : 6} y="2" width="4" height="8" fill="#ffffff" />
+    </svg>
+  );
+}
 
 /**
- * One window on the XP desktop: title bar you can drag (pointer capture), click anywhere to bring it
- * to the front, and minimize / maximize / close buttons. Position and z-order live in DesktopProvider.
- * Positions are kept inside the desktop area: while dragging here, on resize in HomeDesktop.
+ * One window on the XP desktop: title bar you can drag, click anywhere to bring it to the front, and
+ * minimize / maximize / close buttons. Position, snap state and z-order live in DesktopProvider.
+ * Pressing the title bar only starts a drag (`dragStart`); the drag itself (position rule, snap
+ * zones, restore from snapped, merge) is followed by the controller in HomeDesktop.
  */
 export default function XpWindow({
   id,
@@ -42,7 +51,7 @@ export default function XpWindow({
   children,
 }: XpWindowProps) {
   const { state, dispatch } = useDesktop();
-  const drag = useRef<Drag | null>(null);
+  const ref = useRef<HTMLElement>(null);
   const win = state.windows.find((w) => w.id === id);
   if (!win || !win.open) return null;
 
@@ -51,56 +60,62 @@ export default function XpWindow({
     styles.win,
     active ? styles.active : styles.inactive,
     win.minimized ? styles.minimized : '',
-    win.max ? styles.maximized : '',
+    win.snapped ? styles.maximized : '',
   ]
     .filter(Boolean)
     .join(' ');
 
-  const style = win.max
-    ? { left: 0, top: 0, width: '100%', height: '100%', zIndex: win.z }
-    : {
-        left: win.x,
-        top: win.y,
-        width,
-        height: height === 'auto' ? undefined : height,
-        zIndex: win.z,
-      };
+  const style =
+    win.snapped === 'max'
+      ? { left: 0, top: 0, width: '100%', height: '100%', zIndex: win.z }
+      : win.snapped
+        ? { left: win.snapped === 'left' ? 0 : '50%', top: 0, width: '50%', height: '100%', zIndex: win.z }
+        : {
+            left: win.x,
+            top: win.y,
+            width,
+            height: height === 'auto' ? undefined : height,
+            zIndex: win.z,
+          };
+
+  /** The window's current unsnapped rect, kept as `restoreRect` when it snaps. */
+  const rect = (): Rect => ({
+    x: win.x,
+    y: win.y,
+    w: ref.current?.offsetWidth ?? width,
+    h: ref.current?.offsetHeight ?? (height === 'auto' ? 0 : height),
+  });
 
   const onTitleDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || win.max) return;
-    const el = e.currentTarget.parentElement;
-    const area = el?.offsetParent;
-    if (!el || !area) return;
-    drag.current = {
-      px: e.clientX,
-      py: e.clientY,
-      ox: win.x,
-      oy: win.y,
-      maxX: Math.max(0, area.clientWidth - el.offsetWidth),
-      maxY: Math.max(0, area.clientHeight - el.offsetHeight),
-    };
+    if (e.button !== 0) return;
+    const box = ref.current?.getBoundingClientRect();
+    if (!box) return;
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
       // Capture is a nicety; dragging still works without it.
     }
+    dispatch({
+      type: 'dragStart',
+      drag: {
+        id,
+        gx: e.clientX - box.left,
+        gy: e.clientY - box.top,
+        gw: box.width,
+        px: e.clientX,
+        py: e.clientY,
+        pointerId: e.pointerId,
+      },
+    });
   };
 
-  const onTitleMove = (e: PointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
-    if (!d) return;
-    const x = Math.min(d.maxX, Math.max(0, d.ox + e.clientX - d.px));
-    const y = Math.min(d.maxY, Math.max(0, d.oy + e.clientY - d.py));
-    if (x !== win.x || y !== win.y) dispatch({ type: 'move', id, x, y });
-  };
+  const toggleMax = () => dispatch({ type: 'toggleMax', id, rect: rect() });
+  const snapTo = (snap: Snap) => dispatch({ type: 'snap', id, snap, rect: rect(), toggle: true });
 
-  const onTitleUp = (e: PointerEvent<HTMLDivElement>) => {
-    drag.current = null;
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      // Already released.
-    }
+  // Double-click on the bare title bar toggles maximize; the buttons keep their own behaviour.
+  const onTitleDouble = (e: MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button')) return;
+    toggleMax();
   };
 
   // Buttons in the title bar must not start a drag.
@@ -108,23 +123,38 @@ export default function XpWindow({
 
   return (
     <section
+      ref={ref}
       aria-label={label}
       data-win={id}
       className={classes}
       style={style}
       onPointerDown={() => dispatch({ type: 'focus', id })}
     >
-      <div
-        className={styles.title}
-        onPointerDown={onTitleDown}
-        onPointerMove={onTitleMove}
-        onPointerUp={onTitleUp}
-        onPointerCancel={onTitleUp}
-      >
+      <div className={styles.title} onPointerDown={onTitleDown} onDoubleClick={onTitleDouble}>
         <span aria-hidden="true" className={styles.icon}>
           {icon}
         </span>
         <Title className={styles.titleText}>{title}</Title>
+        <span className={styles.snapKeys}>
+          <button
+            type="button"
+            className={`${styles.snapKey} ${styles.blue}`}
+            aria-label="Snap left"
+            onPointerDown={stop}
+            onClick={() => snapTo('left')}
+          >
+            <SnapGlyph side="left" />
+          </button>
+          <button
+            type="button"
+            className={`${styles.snapKey} ${styles.blue}`}
+            aria-label="Snap right"
+            onPointerDown={stop}
+            onClick={() => snapTo('right')}
+          >
+            <SnapGlyph side="right" />
+          </button>
+        </span>
         <span className={styles.buttons}>
           <button
             type="button"
@@ -138,9 +168,9 @@ export default function XpWindow({
           <button
             type="button"
             className={`${styles.button} ${styles.blue}`}
-            aria-label={win.max ? 'Restore' : 'Maximize'}
+            aria-label={win.snapped === 'max' ? 'Restore' : 'Maximize'}
             onPointerDown={stop}
-            onClick={() => dispatch({ type: 'toggleMax', id })}
+            onClick={toggleMax}
           >
             <ControlGlyph kind="maximize" />
           </button>
