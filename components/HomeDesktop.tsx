@@ -2,12 +2,22 @@
 
 import { withBase } from '@/lib/asset';
 import Image from 'next/image';
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { OPENABLE_PAGES, PAGES } from '@/lib/desktop';
-import type { OpenablePageId, PageId, WindowId } from '@/lib/desktop';
+import {
+  BROWSER_H,
+  BROWSER_W,
+  DRAG_START,
+  OPENABLE_PAGES,
+  PAGES,
+  clampWindowPos,
+  explorerName,
+  isBrowserId,
+  snapForPoint,
+} from '@/lib/desktop';
+import type { OpenablePageId, PageId, Snap, WindowId } from '@/lib/desktop';
 import { ABOUT, EMAIL_HREF, GITHUB_HREF, LINKEDIN_HREF, PORTRAIT_ALT } from '@/lib/home';
-import { useDesktop } from './DesktopProvider';
+import { browserWindows, useDesktop } from './DesktopProvider';
 import Explorer from './Explorer';
 import HowIWork from './HowIWork';
 import PageIcon from './PageIcon';
@@ -44,7 +54,7 @@ export default function HomeDesktop({ pages }: { pages: Record<OpenablePageId, R
 
   // Keep every window inside the desktop area, now and whenever the area, a window's size or the set
   // of visible windows changes. Sizes are read from the DOM, so auto-height windows are handled.
-  const visibility = state.windows.map((w) => `${w.open}${w.minimized}${w.max}`).join();
+  const visibility = state.windows.map((w) => `${w.id}${w.open}${w.minimized}${w.snapped}`).join();
   useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -52,7 +62,7 @@ export default function HomeDesktop({ pages }: { pages: Record<OpenablePageId, R
       const areaW = el.clientWidth;
       const areaH = el.clientHeight;
       if (areaW === 0 || areaH === 0) return; // below 600px the desktop is hidden
-      const sizes: Partial<Record<WindowId, { w: number; h: number }>> = {};
+      const sizes: Partial<Record<string, { w: number; h: number }>> = {};
       el.querySelectorAll<HTMLElement>('[data-win]').forEach((win) => {
         if (win.offsetWidth > 0) {
           sizes[win.dataset.win as WindowId] = { w: win.offsetWidth, h: win.offsetHeight };
@@ -66,6 +76,143 @@ export default function HomeDesktop({ pages }: { pages: Record<OpenablePageId, R
     el.querySelectorAll('[data-win]').forEach((win) => observer.observe(win));
     return () => observer.disconnect();
   }, [dispatch, visibility]);
+
+  // Window drag controller. A press on a title bar (or a tab torn off its strip) sets state.drag; from
+  // then on this follows the pointer on the document until it is released: it applies the position
+  // rule, restores a snapped window under the cursor, shows the snap preview, and on release snaps the
+  // window or merges an Explorer window into another one's tab strip.
+  const stateRef = useRef(state);
+  useLayoutEffect(() => {
+    stateRef.current = state;
+  });
+  const drag = state.drag;
+  useEffect(() => {
+    const area = root.current;
+    if (!drag || !area) return;
+    const d = drag;
+    let moved = false;
+    let restoreSent = false;
+    let gx = d.gx;
+    const gy = d.gy;
+    let knownW = 0; // width the window will have once restored, until the DOM catches up
+    let last: { x: number; y: number } | null = null;
+    let snap: Snap | null = null;
+    let dropStrip: HTMLElement | null = null;
+
+    const winEl = () => area.querySelector<HTMLElement>(`[data-win="${d.id}"]`);
+    const current = () => stateRef.current.windows.find((w) => w.id === d.id);
+    const setDrop = (strip: HTMLElement | null) => {
+      if (strip === dropStrip) return;
+      dropStrip?.removeAttribute('data-drop');
+      strip?.setAttribute('data-drop', 'true');
+      dropStrip = strip;
+    };
+
+    // The other Explorer window whose tab strip is under the pointer (topmost window wins).
+    const mergeTarget = (e: PointerEvent): { id: WindowId; strip: HTMLElement } | null => {
+      if (!isBrowserId(d.id)) return null;
+      for (const hit of document.elementsFromPoint(e.clientX, e.clientY)) {
+        const host = hit.closest<HTMLElement>('[data-win]');
+        if (!host || host.dataset.win === d.id) continue;
+        const strip = host.querySelector<HTMLElement>('[role="tablist"]');
+        if (!isBrowserId(host.dataset.win ?? '') || !strip) return null;
+        const r = strip.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        return inside ? { id: host.dataset.win as WindowId, strip } : null;
+      }
+      return null;
+    };
+
+    const off = () => {
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp);
+      document.removeEventListener('pointercancel', onCancel);
+      setDrop(null);
+    };
+
+    const finish = (e: PointerEvent | null) => {
+      off();
+      const cur = current();
+      const el = winEl();
+      if (e && moved && cur && el) {
+        if (snap) {
+          const stale = cur.snapped && restoreSent; // still showing the old snapped size
+          dispatch({
+            type: 'snap',
+            id: d.id,
+            snap,
+            rect: {
+              x: last?.x ?? cur.x,
+              y: last?.y ?? cur.y,
+              w: stale ? knownW : el.offsetWidth,
+              h: el.offsetHeight,
+            },
+          });
+        } else {
+          const target = mergeTarget(e);
+          if (target) dispatch({ type: 'mergeWindow', from: d.id, into: target.id });
+        }
+      }
+      dispatch({ type: 'dragEnd' });
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerId !== d.pointerId) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) {
+        finish(e); // the release happened where we could not see it
+        return;
+      }
+      const cur = current();
+      if (!cur) {
+        finish(null);
+        return;
+      }
+      if (!moved) {
+        if (Math.hypot(e.clientX - d.px, e.clientY - d.py) < DRAG_START) return;
+        moved = true;
+      }
+      const a = area.getBoundingClientRect();
+      const rx = e.clientX - a.left;
+      const ry = e.clientY - a.top;
+
+      // Dragging a snapped window restores its old size, keeping the grab point proportionally
+      // under the cursor.
+      if (cur.snapped && !restoreSent) {
+        restoreSent = true;
+        knownW = cur.restoreRect?.w ?? winEl()?.offsetWidth ?? 0;
+        gx = d.gw > 0 ? Math.round((d.gx / d.gw) * knownW) : d.gx;
+        const p = clampWindowPos(rx - gx, ry - gy, knownW, a.width, a.height);
+        last = p;
+        dispatch({ type: 'unsnap', id: d.id, x: p.x, y: p.y });
+      } else {
+        const w = cur.snapped ? knownW : (winEl()?.offsetWidth ?? 0);
+        const p = clampWindowPos(rx - gx, ry - gy, w, a.width, a.height);
+        last = p;
+        dispatch({ type: 'move', id: d.id, x: p.x, y: p.y });
+      }
+
+      const next = snapForPoint(rx, ry, a.width);
+      if (next !== snap) {
+        snap = next;
+        dispatch({ type: 'preview', snap });
+      }
+      setDrop(next ? null : (mergeTarget(e)?.strip ?? null));
+    };
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerId === d.pointerId) finish(e);
+    };
+    const onCancel = (e: PointerEvent) => {
+      if (e.pointerId === d.pointerId) finish(null);
+    };
+
+    document.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerup', onUp);
+    document.addEventListener('pointercancel', onCancel);
+    return off;
+  }, [drag, dispatch]);
+
+  const dragged = drag && state.preview ? state.windows.find((w) => w.id === drag.id) : undefined;
+  const browsers = browserWindows(state.windows).filter((w) => w.open);
 
   const content: Record<PageId, ReactNode> = { home: <HomeTab />, ...pages };
 
@@ -90,6 +237,14 @@ export default function HomeDesktop({ pages }: { pages: Record<OpenablePageId, R
       />
 
       <Pet contained />
+
+      {dragged && state.preview && (
+        <div
+          aria-hidden="true"
+          className={`${styles.snapPreview} ${styles[`snap_${state.preview}`]}`}
+          style={{ zIndex: dragged.z }}
+        />
+      )}
 
       <nav aria-label="Desktop" className={styles.icons}>
         {OPENABLE_PAGES.map((id) => (
@@ -178,17 +333,20 @@ export default function HomeDesktop({ pages }: { pages: Record<OpenablePageId, R
         <HowIWork bare id="how" />
       </XpWindow>
 
-      <XpWindow
-        id="browser"
-        label="AutoLeksz Explorer"
-        title="AutoLeksz Explorer"
-        icon={<ExplorerIcon size={16} />}
-        width={660}
-        height={380}
-        fill
-      >
-        <Explorer pages={content} />
-      </XpWindow>
+      {browsers.map((w, i) => (
+        <XpWindow
+          key={w.id}
+          id={w.id}
+          label={explorerName(i, browsers.length)}
+          title="AutoLeksz Explorer"
+          icon={<ExplorerIcon size={16} />}
+          width={BROWSER_W}
+          height={BROWSER_H}
+          fill
+        >
+          <Explorer winId={w.id} pages={content} />
+        </XpWindow>
+      ))}
     </div>
   );
 }

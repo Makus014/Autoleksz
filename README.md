@@ -86,6 +86,43 @@ The text of the other pages (About, Before that, Tools, Contact) lives in `compo
 - The roaming dog is decoration drawn with CSS only (`components/Pet.tsx`). It stops moving when the
   visitor prefers reduced motion.
 
+## Window behaviour (XP desktop, 600px and wider)
+
+Pointer:
+
+- **Dragging.** A window can be dragged mostly off any edge of the desktop area. At least 120px of its
+  title bar stay visible sideways, and the title bar's top stays between the top of the area and the
+  taskbar, so it can always be grabbed back. The same rule is re-applied when the viewport resizes
+  (a window the visitor has not moved yet is kept fully inside, so the starting layout is unchanged).
+- **Snap.** While dragging, when the pointer is within 8px of the left or right edge of the desktop a
+  translucent blue preview shows the half it will fill; at the top edge it shows full screen (the top
+  edge wins in the corners). Release to snap, move away to cancel. Dragging a snapped or maximized
+  window by its title bar restores its previous size, keeping the grab point under the cursor.
+  Double-clicking the title bar toggles maximize. Snapping is instant (the preview only fades in when
+  the visitor has not asked for reduced motion).
+- **Explorer tabs.** Click selects, the x closes (closing the last tab closes the window). Drag a tab
+  sideways to reorder. Drag it more than 10px down or up, or out of the tab strip, to detach it into a
+  new "AutoLeksz Explorer" window; the window follows the pointer, so it can be snapped or dropped
+  onto another Explorer window's tab strip to merge back in as a tab. Dragging an Explorer window by its
+  title bar and dropping it on another one's tab strip merges it too. Each Explorer window has its own
+  taskbar button, tabs and active tab.
+- **Opening a page** (desktop icon or Start menu) selects the existing tab for that page in any
+  Explorer window; otherwise it adds a tab to the most recently focused Explorer window, or opens a new
+  window if there is none.
+
+Keyboard:
+
+| Keys | Action |
+| ---- | ------ |
+| Tab to the title bar buttons | "Snap left" and "Snap right" buttons appear (they are invisible until focused), in front of Minimize / Maximize / Close. Pressing the same snap button again restores the window. |
+| Maximize / Restore button | Toggles full screen (also by Enter or Space on the focused button). |
+| Arrow keys, Home, End on a tab | Move between tabs (unchanged). |
+| Shift+Enter on a focused tab | "Move to new window": detaches the tab into its own Explorer window and focuses it there. Needs at least two tabs. |
+
+State (position, `snapped` = `left` / `right` / `max` / `null`, `restoreRect`, tabs per Explorer window) is in
+`components/DesktopProvider.tsx`. The position rule and snap zones are in `lib/desktop.ts`, and the drag
+controller (pointer following, snap preview, merge) is in `components/HomeDesktop.tsx`.
+
 ## Deploy to Vercel
 
 1. Push the repository and import it in Vercel as a new project.

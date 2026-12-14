@@ -184,3 +184,44 @@
   font-size: 20px;
   line-height: 1.2;
 }
+
+/* Snap preview: the half or full area the dragged window will fill. Sits just under the dragged window. */
+.snapPreview {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  height: 100%;
+  background: rgba(120, 168, 245, 0.35);
+  border: 2px solid rgba(58, 111, 196, 0.9);
+  pointer-events: none;
+}
+
+.snap_left {
+  left: 0;
+  width: 50%;
+}
+
+.snap_right {
+  left: 50%;
+  width: 50%;
+}
+
+.snap_max {
+  left: 0;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .snapPreview {
+    animation: snapIn 0.12s ease-out;
+  }
+}
+
+@keyframes snapIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

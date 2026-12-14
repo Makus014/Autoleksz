@@ -181,3 +181,15 @@
   outline: 2px dotted #111111;
   outline-offset: 2px;
 }
+
+/* Tabs are dragged with the pointer (reorder, tear-off), so the browser must not scroll or select. */
+.tabButton {
+  touch-action: none;
+  user-select: none;
+}
+
+/* Another window's tab strip is the drop target while a tab or window is dragged over it. */
+.tabs[data-drop='true'] {
+  outline: 2px dashed #ffffff;
+  outline-offset: -2px;
+}

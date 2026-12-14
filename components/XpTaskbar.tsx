@@ -6,12 +6,12 @@ import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { withBase } from '@/lib/asset';
-import { OPENABLE_PAGES, PAGES, WINDOW_TITLES, pageForPath } from '@/lib/desktop';
-import type { WindowId } from '@/lib/desktop';
+import { OPENABLE_PAGES, PAGES, WINDOW_TITLES, explorerName, isBrowserId, pageForPath, windowKind } from '@/lib/desktop';
+import type { WindowKind } from '@/lib/desktop';
 import { EMAIL_HREF, GITHUB_HREF, LINKEDIN_HREF } from '@/lib/home';
 import { isActive } from '@/lib/nav';
 import { useDubaiClock } from '@/lib/useDubaiClock';
-import { activeWindowId, useDesktop } from './DesktopProvider';
+import { activeWindowId, browserWindows, useDesktop } from './DesktopProvider';
 import PageIcon from './PageIcon';
 import {
   EmailIcon,
@@ -25,7 +25,7 @@ import {
 } from './PixelIcons';
 import styles from './XpTaskbar.module.css';
 
-const WINDOW_ICONS: Record<WindowId, ReactNode> = {
+const WINDOW_ICONS: Record<WindowKind, ReactNode> = {
   about: <SystemIcon size={16} />,
   how: <FolderIcon size={16} />,
   browser: <ExplorerIcon size={16} />,
@@ -113,8 +113,11 @@ export default function XpTaskbar() {
     );
   };
 
-  const openWindow = (id: WindowId) => () => dispatch({ type: 'focus', id });
+  const openWindow = (id: 'about' | 'how') => () => dispatch({ type: 'focus', id });
   const active = activeWindowId(state.windows);
+  const browserIds = browserWindows(state.windows)
+    .filter((w) => w.open)
+    .map((w) => w.id);
 
   return (
     <nav aria-label="Taskbar" className={styles.taskbar}>
@@ -199,16 +202,23 @@ export default function XpTaskbar() {
             .filter((w) => w.open)
             .map((w) => {
               const pressed = active === w.id;
+              const kind = windowKind(w.id);
+              // With several Explorer windows the buttons get numbered names; the text stays the same.
+              const name =
+                isBrowserId(w.id) && browserIds.length > 1
+                  ? explorerName(browserIds.indexOf(w.id), browserIds.length)
+                  : undefined;
               return (
                 <button
                   key={w.id}
                   type="button"
                   className={pressed ? `${styles.task} ${styles.taskPressed}` : styles.task}
                   aria-pressed={pressed}
+                  aria-label={name}
                   onClick={() => dispatch({ type: 'taskClick', id: w.id })}
                 >
-                  {WINDOW_ICONS[w.id]}
-                  <span className={styles.taskTitle}>{WINDOW_TITLES[w.id]}</span>
+                  {WINDOW_ICONS[kind]}
+                  <span className={styles.taskTitle}>{WINDOW_TITLES[kind]}</span>
                 </button>
               );
             })
