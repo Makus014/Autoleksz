@@ -91,7 +91,7 @@ export default function HomePhone() {
           </div>
           <div className={styles.ownerText}>
             <h1 className={styles.name}>Marcus Tadili</h1>
-            <p className={styles.role}>Software Engineer</p>
+            <p className={styles.role}>Co-founder &amp; CTO</p>
             <p className={styles.place}>Dubai, UAE</p>
           </div>
         </div>
