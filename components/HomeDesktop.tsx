@@ -27,7 +27,7 @@ function HomeTab() {
   return (
     <div className={styles.homeTab}>
       <h3 className={styles.homeName}>Marcus Tadili</h3>
-      <p className={styles.line}>Software Engineer</p>
+      <p className={styles.line}>Co-founder &amp; CTO</p>
       <p className={styles.line}>Dubai, UAE</p>
     </div>
   );
@@ -151,7 +151,7 @@ export default function HomeDesktop({ pages }: { pages: Record<OpenablePageId, R
                 <p className={styles.registered}>Registered to:</p>
                 <div className={styles.owner}>
                   <h1 className={styles.name}>Marcus Tadili</h1>
-                  <p className={styles.line}>Software Engineer</p>
+                  <p className={styles.line}>Co-founder &amp; CTO</p>
                   <p className={styles.line}>Dubai, UAE</p>
                 </div>
               </div>
