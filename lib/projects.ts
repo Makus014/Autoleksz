@@ -10,6 +10,12 @@ export type ProjectSectionName = 'work' | 'side' | 'archive';
 
 const SECTIONS: ProjectSectionName[] = ['work', 'side', 'archive'];
 
+/** An image under public/ (for example /projects/name.png) with its pixel size. */
+export type ProjectImage = { src: string; alt: string; width: number; height: number };
+
+/** A looping demo video under public/, with a poster image and a description for assistive tech. */
+export type ProjectVideo = { src: string; poster: string; width: number; height: number; label: string };
+
 export type ProjectFrontmatter = {
   title: string;
   meta?: string;
@@ -31,6 +37,12 @@ export type ProjectFrontmatter = {
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
+  /** Side/archive media: one image is a single frame, several are a gallery (first is the main frame). */
+  images?: ProjectImage[];
+  /** With one image in `images`: show it as a logo tile (white frame, contained) instead of a screenshot frame. */
+  logo?: boolean;
+  /** Demo video shown in a "Media Player" window. Takes the place of `images`. */
+  video?: ProjectVideo;
 };
 
 export type Project = ProjectFrontmatter & {
@@ -41,6 +53,17 @@ export type Project = ProjectFrontmatter & {
 const PROJECTS_DIR = path.join(process.cwd(), 'content', 'projects');
 
 const mdxComponents = { FlowDiagram, Todo };
+
+function isImage(value: unknown): value is ProjectImage {
+  const i = value as Partial<ProjectImage> | null;
+  return (
+    typeof i?.src === 'string' &&
+    typeof i.alt === 'string' &&
+    i.alt !== '' &&
+    typeof i.width === 'number' &&
+    typeof i.height === 'number'
+  );
+}
 
 function assertFrontmatter(slug: string, fm: Partial<ProjectFrontmatter>): ProjectFrontmatter {
   const where = `content/projects/${slug}.mdx`;
@@ -79,6 +102,30 @@ function assertFrontmatter(slug: string, fm: Partial<ProjectFrontmatter>): Proje
       typeof fm.imageHeight !== 'number'
     ) {
       throw new Error(`${where}: frontmatter "image" needs "imageAlt", "imageWidth" and "imageHeight"`);
+    }
+  }
+  if (fm.images !== undefined) {
+    if (!Array.isArray(fm.images) || fm.images.length === 0 || !fm.images.every(isImage)) {
+      throw new Error(`${where}: frontmatter "images" must be a list of {src, alt, width, height}`);
+    }
+  }
+  if (fm.logo !== undefined && typeof fm.logo !== 'boolean') {
+    throw new Error(`${where}: frontmatter "logo" must be true or false`);
+  }
+  if (fm.logo && fm.images?.length !== 1) {
+    throw new Error(`${where}: frontmatter "logo" needs exactly one entry in "images"`);
+  }
+  if (fm.video !== undefined) {
+    const v = fm.video;
+    if (
+      typeof v?.src !== 'string' ||
+      typeof v.poster !== 'string' ||
+      typeof v.label !== 'string' ||
+      v.label === '' ||
+      typeof v.width !== 'number' ||
+      typeof v.height !== 'number'
+    ) {
+      throw new Error(`${where}: frontmatter "video" needs "src", "poster", "width", "height" and "label"`);
     }
   }
   return fm as ProjectFrontmatter;

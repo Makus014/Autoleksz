@@ -1,6 +1,7 @@
 .project {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .title {
@@ -27,44 +28,19 @@
 }
 
 .stack {
-  margin: 12px 0 0 0;
-  background: #c3c3c3;
-  border: 2px solid;
-  border-color: #808080 #ffffff #ffffff #808080;
-  padding: 6px 10px;
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 13px;
-}
-
-.link {
-  margin-top: 10px;
-}
-
-/* Compact variant used for the archive grid. */
-.card {
+  margin: 10px 0 0 0;
+  align-self: flex-start;
+  max-width: 100%;
+  box-sizing: border-box;
   background: #ffffff;
   border: 2px solid;
   border-color: #808080 #ffffff #ffffff #808080;
-  padding: 14px 16px;
-  gap: 6px;
-}
-
-.card .title {
-  font-size: 19px;
-}
-
-.card .meta {
-  margin: 0;
+  padding: 3px 8px;
   font-family: 'Courier New', Courier, monospace;
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
-.card .body > p {
-  margin: 0;
-  font-size: 14px;
-}
-
-.card .link {
-  margin-top: auto;
-  font-size: 14px;
+.link {
+  margin: 12px 0 0 0;
 }

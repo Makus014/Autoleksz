@@ -1,4 +1,4 @@
-import { ProjectGrid, ProjectList } from './ProjectList';
+import { ProjectList } from './ProjectList';
 import Window from './Window';
 import { getProjects } from '@/lib/projects';
 import styles from './SideProjectsContent.module.css';
@@ -16,7 +16,7 @@ export default async function SideProjectsContent({ embedded = false }: { embedd
         <ProjectList projects={side} headingLevel={3} />
         <p className={styles.label}>Archive – older projects</p>
         <p className={styles.intro}>From university, internships and my own weekends.</p>
-        <ProjectGrid projects={archive} headingLevel={3} />
+        <ProjectList projects={archive} headingLevel={3} />
       </>
     );
   }
@@ -28,7 +28,7 @@ export default async function SideProjectsContent({ embedded = false }: { embedd
 
       <Window id="archive" title="Archive – older projects">
         <p className={styles.intro}>From university, internships and my own weekends.</p>
-        <ProjectGrid projects={archive} headingLevel={3} />
+        <ProjectList projects={archive} headingLevel={3} />
       </Window>
     </>
   );

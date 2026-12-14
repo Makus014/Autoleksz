@@ -1,14 +1,16 @@
 import type { ReactNode } from 'react';
+import type { ProjectImage, ProjectVideo } from '@/lib/projects';
 import AdBanner from './AdBanner';
+import ProjectMedia from './ProjectMedia';
 import ProjectScreenshot from './ProjectScreenshot';
 import styles from './ProjectSection.module.css';
 
 type ProjectSectionProps = {
   title: string;
+  /** Project slug (the demo video's title bar shows "<slug>.mp4"). */
+  slug?: string;
   /** Heading element for the title. Pick the level that follows the window title. */
   headingLevel?: 2 | 3;
-  /** "full" is a project in a project list; "card" is the compact archive card. */
-  variant?: 'full' | 'card';
   meta?: string;
   stack?: string[];
   link?: { label: string; href: string };
@@ -18,14 +20,19 @@ type ProjectSectionProps = {
   adTagline?: string;
   adColor?: string;
   adColorDark?: string;
-  image?: { src: string; alt: string; width: number; height: number };
+  /** Work page screenshot: sits above the text and links to the live site. */
+  image?: ProjectImage;
+  /** Side and archive media: after the stack line, before the link. */
+  images?: ProjectImage[];
+  logo?: boolean;
+  video?: ProjectVideo;
   children?: ReactNode;
 };
 
 export default function ProjectSection({
   title,
+  slug = '',
   headingLevel = 3,
-  variant = 'full',
   meta,
   stack,
   link,
@@ -35,12 +42,15 @@ export default function ProjectSection({
   adColor = '#6d28d9',
   adColorDark = '#4c1d95',
   image,
+  images,
+  logo,
+  video,
   children,
 }: ProjectSectionProps) {
   const Heading = `h${headingLevel}` as 'h2' | 'h3';
   const siteLabel = urlLabel ?? url?.replace(/^https?:\/\//, '').replace(/\/$/, '');
   return (
-    <article className={variant === 'card' ? `${styles.project} ${styles.card}` : styles.project}>
+    <article className={styles.project}>
       <Heading className={styles.title}>{title}</Heading>
       {meta && <p className={styles.meta}>{meta}</p>}
       {image && <ProjectScreenshot {...image} title={siteLabel} href={url} />}
@@ -49,10 +59,11 @@ export default function ProjectSection({
       )}
       <div className={styles.body}>{children}</div>
       {stack && stack.length > 0 && <p className={styles.stack}>{stack.join(', ')}</p>}
+      <ProjectMedia slug={slug} images={images} logo={logo} video={video} />
       {link && (
-        <a href={link.href} className={styles.link}>
-          {link.label}
-        </a>
+        <p className={styles.link}>
+          <a href={link.href}>{link.label}</a>
+        </p>
       )}
     </article>
   );
