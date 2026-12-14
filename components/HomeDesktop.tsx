@@ -1,3 +1,4 @@
+import { withBase } from '@/lib/asset';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -70,7 +71,7 @@ export default function HomeDesktop() {
           <div className={styles.panel}>
             <div className={styles.photo}>
               <Image
-                src="/portrait.jpg"
+                src={withBase('/portrait.jpg')}
                 alt={PORTRAIT_ALT}
                 width={1066}
                 height={1599}
