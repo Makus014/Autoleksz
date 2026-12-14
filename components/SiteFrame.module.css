@@ -44,3 +44,21 @@
     display: none;
   }
 }
+
+/* From 600px up the home page is the XP desktop: top bar + desktop + taskbar fill one viewport. */
+@media (min-width: 600px) {
+  .home {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .home .main {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    position: relative;
+  }
+}

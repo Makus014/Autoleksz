@@ -70,3 +70,10 @@
     display: none;
   }
 }
+
+/* From 600px up the XP taskbar (XpTaskbar) replaces this bar. */
+@media (min-width: 600px) {
+  .taskbar {
+    display: none;
+  }
+}

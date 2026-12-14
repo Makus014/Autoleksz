@@ -3,11 +3,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { isActive } from '@/lib/nav';
+import { GitHubMark } from './PixelIcons';
 import styles from './TopBar.module.css';
 
 /**
  * Slim sticky top bar on every page: logo and wordmark linking home, plus the GitHub and LinkedIn
- * call-to-action buttons. Pages are reached from the taskbar. Client component only so it can read
+ * call-to-action buttons (GitHub is a 44px icon button, LinkedIn the navy primary). Pages are reached
+ * from the taskbar. Client component only so it can read
  * the route: on the home page it is hidden below 600px, where the phone screen has its own title bar.
  */
 export default function TopBar() {
@@ -35,8 +37,12 @@ export default function TopBar() {
         <span className={styles.wordmark}>AutoLeksz</span>
       </Link>
       <div className={styles.actions}>
-        <a href="https://github.com/Makus014" className={`${styles.cta} ${styles.secondary}`}>
-          GitHub
+        <a
+          href="https://github.com/Makus014"
+          aria-label="GitHub"
+          className={`${styles.cta} ${styles.secondary} ${styles.iconOnly}`}
+        >
+          <GitHubMark size={26} />
         </a>
         <a
           href="https://www.linkedin.com/in/marcus-tadili-063319261"

@@ -3,26 +3,33 @@
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { isActive } from '@/lib/nav';
+import { DesktopProvider } from './DesktopProvider';
 import Pet from './Pet';
 import TopBar from './TopBar';
 import Taskbar from './Taskbar';
 import styles from './SiteFrame.module.css';
 
 /**
- * The desktop frame around every page: pet, top bar, page content, taskbar. Client component only
- * so the home page can drop its page padding and the pet on phones, where it renders the phone
- * screen instead (the route is known at build time, so this is right in the static HTML).
+ * The desktop frame around every page: pet, top bar, page content, taskbar. Client component so it
+ * can read the route (known at build time, so it is right in the static HTML) and hold the XP
+ * desktop's window state, shared between the home desktop and the taskbar.
+ * On the home page the pet lives inside the desktop itself (under the windows), and from 600px up
+ * the frame is exactly one viewport tall: top bar, desktop, taskbar.
  */
 export default function SiteFrame({ children }: { children: ReactNode }) {
   const home = isActive(usePathname(), '/');
   return (
-    <div className={home ? `${styles.desktop} ${styles.home}` : styles.desktop}>
-      <div className={styles.pet}>
-        <Pet />
+    <DesktopProvider>
+      <div className={home ? `${styles.desktop} ${styles.home}` : styles.desktop}>
+        {!home && (
+          <div className={styles.pet}>
+            <Pet />
+          </div>
+        )}
+        <TopBar />
+        <main className={styles.main}>{children}</main>
+        <Taskbar />
       </div>
-      <TopBar />
-      <main className={styles.main}>{children}</main>
-      <Taskbar />
-    </div>
+    </DesktopProvider>
   );
 }

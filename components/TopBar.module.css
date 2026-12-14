@@ -56,6 +56,13 @@
   white-space: nowrap;
 }
 
+/* Icon-only button: a 44px square. Listed with .cta so it also beats the phone padding below. */
+.cta.iconOnly {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+}
+
 .primary {
   background: #0b2a7a;
   color: #ffffff;
