@@ -13,6 +13,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: '/before-that/', label: 'Before that', short: 'Before' },
   { href: '/tools/', label: 'Tools', short: 'Tools' },
   { href: '/contact/', label: 'Contact', short: 'Contact' },
+  { href: '/resume/', label: 'Résumé', short: 'Résumé' },
 ];
 
 /** True when `pathname` is the page `href` points at; ignores a trailing slash. */

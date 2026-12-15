@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useMemo, useReducer } from 'react';
 import type { Dispatch, ReactNode } from 'react';
-import { clampWindowPos, isBrowserId } from '@/lib/desktop';
+import { DEFAULT_AREA, clampWindowPos, initialLayout, isBrowserId } from '@/lib/desktop';
 import type { BrowserId, PageId, Rect, Snap, WindowId } from '@/lib/desktop';
 
 /**
@@ -51,9 +51,12 @@ export type DesktopState = {
   startOpen: boolean;
   /** Selected desktop icon key, or '' for none. */
   selected: string;
+  /** True once the starting layout has been fitted to the measured desktop area (see `layout`). */
+  laidOut: boolean;
 };
 
 export type DesktopAction =
+  | { type: 'layout'; areaW: number; areaH: number }
   | { type: 'focus'; id: WindowId }
   | { type: 'minimize'; id: WindowId }
   | { type: 'toggleMax'; id: WindowId; rect: Rect }
@@ -95,12 +98,20 @@ const win = (id: WindowId, x: number, y: number, z: number): WinState => ({
   activeTab: null,
 });
 
-// Positions are relative to the desktop area (below the top bar), taken from the approved design.
+// Positions are relative to the desktop area (below the top bar). The server renders (and the client
+// hydrates) the layout for DEFAULT_AREA; the `layout` action then refits it to the real area on mount.
+// System Properties is on top, so it is the active window.
+const START = initialLayout(DEFAULT_AREA.w, DEFAULT_AREA.h);
 const INITIAL: DesktopState = {
   windows: [
-    win('about', 110, 28, 11),
-    win('how', 800, 20, 12),
-    { ...win('browser-1', 330, 364, 13), tabs: ['work', 'side'], activeTab: 'work' },
+    { ...win('about', START.about.x, START.about.y, 13), minimized: START.about.minimized },
+    { ...win('how', START.how.x, START.how.y, 12), minimized: START.how.minimized },
+    {
+      ...win('browser-1', START.browser.x, START.browser.y, 11),
+      minimized: START.browser.minimized,
+      tabs: ['work', 'side'],
+      activeTab: 'work',
+    },
   ],
   topZ: 13,
   nextBrowser: 2,
@@ -108,6 +119,7 @@ const INITIAL: DesktopState = {
   preview: null,
   startOpen: false,
   selected: '',
+  laidOut: false,
 };
 
 /** The visible window with the highest z-index, or null when none is open. */
@@ -187,6 +199,17 @@ const clampTo = (v: number, max: number) => Math.min(Math.max(0, max), Math.max(
 
 function reduce(state: DesktopState, action: DesktopAction): DesktopState {
   switch (action.type) {
+    case 'layout': {
+      // Once, the first time the desktop area is measured: place the starting windows for that area.
+      // Nothing can have been moved yet (windows are only reachable on the home desktop).
+      if (state.laidOut) return state;
+      const plan = initialLayout(action.areaW, action.areaH);
+      const windows = state.windows.map((w) => {
+        const spot = w.id === 'about' ? plan.about : w.id === 'how' ? plan.how : w.id === 'browser-1' ? plan.browser : null;
+        return spot && !w.moved && !w.snapped ? { ...w, x: spot.x, y: spot.y, minimized: spot.minimized } : w;
+      });
+      return { ...state, windows, laidOut: true };
+    }
     case 'focus': {
       const w = state.windows.find((x) => x.id === action.id);
       if (w && w.open && !w.minimized && activeWindowId(state.windows) === action.id) {

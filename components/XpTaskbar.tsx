@@ -8,7 +8,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { withBase } from '@/lib/asset';
 import { OPENABLE_PAGES, PAGES, WINDOW_TITLES, explorerName, isBrowserId, pageForPath, windowKind } from '@/lib/desktop';
 import type { WindowKind } from '@/lib/desktop';
-import { EMAIL_HREF, GITHUB_HREF, LINKEDIN_HREF } from '@/lib/home';
+import { EMAIL_HREF, GITHUB_HREF, LINKEDIN_HREF, RESUME_HREF } from '@/lib/home';
 import { isActive } from '@/lib/nav';
 import { useDubaiClock } from '@/lib/useDubaiClock';
 import { activeWindowId, browserWindows, useDesktop } from './DesktopProvider';
@@ -19,6 +19,7 @@ import {
   FolderIcon,
   GitHubIcon,
   LinkedInIcon,
+  ResumeIcon,
   StartFlagIcon,
   SystemIcon,
   TrayIcons,
@@ -40,6 +41,7 @@ export default function XpTaskbar() {
   const pathname = usePathname();
   const home = isActive(pathname, '/');
   const currentPage = pageForPath(pathname);
+  const onResume = isActive(pathname, RESUME_HREF);
   const { state, dispatch } = useDesktop();
   const clock = useDubaiClock();
   const menu = useRef<HTMLDivElement>(null);
@@ -153,6 +155,16 @@ export default function XpTaskbar() {
               {row('how', 'How I work', <FolderIcon size={24} />, () => { openWindow('how')(); close(); }, '/')}
             </div>
             <div className={styles.menuRight}>
+              <Link
+                role="menuitem"
+                className={`${styles.menuItem} ${styles.menuRightItem}`}
+                href={RESUME_HREF}
+                aria-current={onResume ? 'page' : undefined}
+                onClick={close}
+              >
+                <span className={styles.menuIcon}><ResumeIcon size={24} /></span>
+                <span>Résumé</span>
+              </Link>
               <a role="menuitem" className={`${styles.menuItem} ${styles.menuRightItem}`} href={LINKEDIN_HREF} target="_blank" rel="noopener" onClick={close}>
                 <span className={styles.menuIcon}><LinkedInIcon size={24} /></span>
                 <span>LinkedIn</span>
@@ -232,6 +244,17 @@ export default function XpTaskbar() {
           >
             <PageIcon page={currentPage} size={16} />
             <span className={styles.taskTitle}>{PAGES[currentPage].label}</span>
+          </button>
+        ) : onResume ? (
+          <button
+            type="button"
+            className={`${styles.task} ${styles.taskPressed}`}
+            aria-pressed="true"
+            aria-current="page"
+            onClick={() => window.scrollTo({ top: 0 })}
+          >
+            <ResumeIcon size={16} />
+            <span className={styles.taskTitle}>Résumé</span>
           </button>
         ) : null}
       </div>

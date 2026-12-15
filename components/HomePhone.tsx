@@ -13,10 +13,11 @@ import {
   FolderIcon,
   GitHubIcon,
   LinkedInIcon,
+  ResumeIcon,
   SideProjectsIcon,
   ToolsIcon,
 } from './PixelIcons';
-import { ABOUT, EMAIL_HREF, GITHUB_HREF, LINKEDIN_HREF, PORTRAIT_ALT } from '@/lib/home';
+import { ABOUT, EMAIL_HREF, GITHUB_HREF, LINKEDIN_HREF, PORTRAIT_ALT, RESUME_HREF } from '@/lib/home';
 import { NAV_ITEMS } from '@/lib/nav';
 import styles from './HomePhone.module.css';
 
@@ -26,6 +27,7 @@ const PAGE_ROWS: { label: string; href: string; icon: ReactNode }[] = [
   { label: 'Before that', href: '/before-that/', icon: <BeforeThatIcon size={16} /> },
   { label: 'Tools', href: '/tools/', icon: <ToolsIcon size={16} /> },
   { label: 'Contact', href: '/contact/', icon: <ContactIcon size={16} /> },
+  { label: 'Résumé', href: RESUME_HREF, icon: <ResumeIcon size={16} /> },
 ];
 
 const LINK_ROWS: { label: string; href: string; icon: ReactNode }[] = [
