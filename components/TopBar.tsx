@@ -3,18 +3,21 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { isActive } from '@/lib/nav';
-import { GitHubMark } from './PixelIcons';
+import { RESUME_HREF } from '@/lib/home';
+import { GitHubMark, ResumeIcon } from './PixelIcons';
 import styles from './TopBar.module.css';
 
 /**
  * Slim sticky top bar on every page: logo and wordmark linking home, plus the GitHub and LinkedIn
- * call-to-action buttons (GitHub is a 44px icon button, LinkedIn the navy primary). Pages are reached
+ * call-to-action buttons (GitHub is a 44px icon button, Résumé a grey button that opens /resume,
+ * LinkedIn the navy primary). Pages are reached
  * from the taskbar. Client component only so it can read
  * the route: on the home page it is hidden below 600px, where the phone screen has its own title bar.
  */
 export default function TopBar() {
   const pathname = usePathname();
   const home = isActive(pathname, '/');
+  const resume = isActive(pathname, RESUME_HREF);
   return (
     <header className={home ? `${styles.topbar} ${styles.phoneHidden}` : styles.topbar}>
       <Link
@@ -44,6 +47,14 @@ export default function TopBar() {
         >
           <GitHubMark size={26} />
         </a>
+        <Link
+          href={RESUME_HREF}
+          aria-current={resume ? 'page' : undefined}
+          className={`${styles.cta} ${styles.secondary}`}
+        >
+          <ResumeIcon size={20} />
+          Résumé
+        </Link>
         <a
           href="https://www.linkedin.com/in/marcus-tadili-063319261"
           className={`${styles.cta} ${styles.primary}`}

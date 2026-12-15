@@ -4,7 +4,7 @@ Portfolio site for Marcus Tadili, styled as a retro desktop. Next.js (App Router
 static export. Plain CSS, no UI library.
 
 Pages: About (`/`), Work (`/work/`), Side projects (`/side-projects/`), Before that
-(`/before-that/`), Tools (`/tools/`), Contact (`/contact/`).
+(`/before-that/`), Tools (`/tools/`), Contact (`/contact/`), Résumé (`/resume/`).
 
 ## Run it
 
@@ -87,6 +87,23 @@ The text of the other pages (About, Before that, Tools, Contact) lives in `compo
   visitor prefers reduced motion.
 
 ## Window behaviour (XP desktop, 600px and wider)
+
+Starting layout (`initialLayout` in `lib/desktop.ts`, a pure function of the desktop area: the viewport
+minus the 58px top bar and the 40px taskbar). The server renders the layout for a 1280 x 702 area; on mount
+the desktop measures the real area once and `DesktopProvider` applies it (action `layout`), before the
+first paint. System Properties is always fully visible inside the area and never overlapped by another
+visible window. A window with no room starts minimized (it keeps its taskbar button and can be restored).
+With the desktop icons in one column (area at least 635px tall, so viewport height of about 733px or more):
+
+| Viewport width | How I work | Explorer |
+| -------------- | ---------- | -------- |
+| under 1124px | minimized (no room beside System Properties) | minimized |
+| 1124px to 1383px | top-right | minimized |
+| 1384px and up | top-right | under How I work, right-aligned, when the viewport is at least 1014px tall; otherwise minimized |
+| 1796px and up | top-right | left of How I work, bottom-aligned (when the above does not apply) |
+
+System Properties sits at the left, right of the icon columns. The measured heights the function plans
+with (`ABOUT_H`, `HOW_H`) have a little slack, so re-measure and update them when those windows' content changes.
 
 Pointer:
 

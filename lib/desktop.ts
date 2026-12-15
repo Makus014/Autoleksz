@@ -112,3 +112,102 @@ export function pageForPath(pathname: string): OpenablePageId | null {
   }
   return null;
 }
+
+/* ---- Initial window layout (a pure function of the desktop area) ---- */
+
+/** Desktop icons: Work, Side projects, Before that, Tools, Contact, Résumé, LinkedIn, GitHub, Email. */
+export const DESKTOP_ICON_COUNT = OPENABLE_PAGES.length + 4;
+/** Desktop icon column geometry (matches `.icons` / `.icon` in HomeDesktop.module.css). */
+export const ICON_LEFT = 12;
+export const ICON_TOP = 10;
+export const ICON_W = 92;
+export const ICON_H = 63;
+export const ICON_GAP = 6;
+
+/** Window sizes the initial layout plans with. The widths are the XpWindow widths; the About and How I work
+ * heights are their content heights (auto) at that width, measured, plus a little slack. */
+export const ABOUT_W = 580;
+export const ABOUT_H = 600;
+export const HOW_W = 400;
+export const HOW_H = 500;
+/** Space kept to the area's edges, and between windows, in the starting layout. */
+export const LAYOUT_MARGIN = 16;
+export const LAYOUT_GAP = 12;
+/** Area the server renders (and the client hydrates) before the real one is measured. */
+export const DEFAULT_AREA = { w: 1280, h: 702 };
+
+export type PlacedWindow = { x: number; y: number; minimized: boolean };
+export type InitialLayout = { about: PlacedWindow; how: PlacedWindow; browser: PlacedWindow };
+
+/** How many columns the desktop icons need: they fill a column from the top, then wrap into the next. */
+export function desktopIconColumns(areaH: number): number {
+  const rows = Math.max(1, Math.floor((areaH - 2 * ICON_TOP + ICON_GAP) / (ICON_H + ICON_GAP)));
+  return Math.ceil(DESKTOP_ICON_COUNT / rows);
+}
+
+/** Right edge of the icon columns. */
+export function desktopIconsRight(areaH: number): number {
+  const cols = desktopIconColumns(areaH);
+  return ICON_LEFT + cols * ICON_W + (cols - 1) * ICON_GAP;
+}
+
+function overlaps(a: Rect, b: Rect, gap = 0): boolean {
+  return a.x < b.x + b.w + gap && b.x < a.x + a.w + gap && a.y < b.y + b.h + gap && b.y < a.y + a.h + gap;
+}
+
+/**
+ * Where the three starting windows go, for a desktop area of areaW x areaH px (the space between the top
+ * bar and the taskbar). System Properties is always visible, fully inside the area, and never overlapped:
+ *  - System Properties: left, just right of the icon columns, near the top.
+ *  - How I work: top-right, if it fits beside System Properties; otherwise it starts minimized.
+ *  - Explorer: the first of these spots where it overlaps no visible window and lies inside the area:
+ *    under How I work (right-aligned), left of it (bottom-aligned), top-right (How I work minimized),
+ *    bottom-right, under System Properties. If none fits it starts minimized (still on the taskbar).
+ * A minimized window keeps a position (top-right / bottom-right) for when it is restored.
+ */
+export function initialLayout(areaW: number, areaH: number): InitialLayout {
+  const aw = Math.min(ABOUT_W, areaW);
+  const ah = Math.min(ABOUT_H, areaH);
+  const about: Rect = {
+    x: Math.max(0, Math.min(desktopIconsRight(areaH) + LAYOUT_GAP, areaW - aw)),
+    y: Math.max(0, Math.min(LAYOUT_MARGIN, areaH - ah)),
+    w: aw,
+    h: ah,
+  };
+
+  const hw = Math.min(HOW_W, areaW);
+  const hh = Math.min(HOW_H, areaH);
+  const how: Rect = {
+    x: Math.max(0, areaW - hw - LAYOUT_MARGIN),
+    y: Math.max(0, Math.min(LAYOUT_MARGIN, areaH - hh)),
+    w: hw,
+    h: hh,
+  };
+  const howShown = !overlaps(how, about, LAYOUT_GAP);
+
+  const obstacles = howShown ? [about, how] : [about];
+  const spot = (x: number, y: number): Rect => ({ x, y, w: BROWSER_W, h: BROWSER_H });
+  const candidates: Rect[] = [];
+  if (howShown) {
+    candidates.push(spot(areaW - BROWSER_W - LAYOUT_MARGIN, how.y + how.h + LAYOUT_GAP));
+    candidates.push(spot(how.x - LAYOUT_GAP - BROWSER_W, areaH - BROWSER_H - LAYOUT_MARGIN));
+  }
+  const bottomRight = spot(areaW - BROWSER_W - LAYOUT_MARGIN, areaH - BROWSER_H - LAYOUT_MARGIN);
+  candidates.push(spot(areaW - BROWSER_W - LAYOUT_MARGIN, LAYOUT_MARGIN), bottomRight);
+  candidates.push(spot(about.x, about.y + about.h + LAYOUT_GAP));
+  const chosen = candidates.find(
+    (c) =>
+      c.x >= 0 &&
+      c.y >= 0 &&
+      c.x + c.w <= areaW &&
+      c.y + c.h <= areaH - SNAP_EDGE &&
+      !obstacles.some((o) => overlaps(c, o, LAYOUT_GAP)),
+  );
+  const rest = { x: Math.max(0, bottomRight.x), y: Math.max(0, bottomRight.y) };
+
+  return {
+    about: { x: about.x, y: about.y, minimized: false },
+    how: { x: how.x, y: how.y, minimized: !howShown },
+    browser: chosen ? { x: chosen.x, y: chosen.y, minimized: false } : { ...rest, minimized: true },
+  };
+}
