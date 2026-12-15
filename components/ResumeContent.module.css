@@ -1,0 +1,301 @@
+/*
+ * Résumé page: a sheet of continuous-form dot-matrix paper (green bars, tractor-feed holes) sitting
+ * on the teal desktop. Line height is 24px so the 72px bars carry three lines of text.
+ */
+.page {
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+  color: #26302a;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+/* Grey bevel button, like the rest of the site. */
+.printButton {
+  background: #c3c3c3;
+  color: #111111;
+  font-family: Tahoma, Verdana, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  line-height: 1.2;
+  min-height: 44px;
+  padding: 8px 22px;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px #808080;
+  cursor: pointer;
+}
+
+.printButton:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+  box-shadow: inset 1px 1px #808080;
+  padding: 9px 21px 7px 23px;
+}
+
+.printButton:focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 2px;
+  box-shadow:
+    inset -1px -1px #808080,
+    0 0 0 2px #ffffff;
+}
+
+/* The printer's paper slot, which the sheet comes out of. Decoration only. */
+.slot {
+  position: relative;
+  z-index: 1;
+  height: 16px;
+  margin: 0 -14px -8px -14px;
+  border: 2px solid #1a1a1a;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #6f6f6f, #3a3a3a 60%, #1a1a1a);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.paper {
+  position: relative;
+  padding: 48px 76px 48px 76px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #fbfdf9 0,
+    #fbfdf9 72px,
+    #e1efd9 72px,
+    #e1efd9 144px
+  );
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(0, 0, 0, 0.15);
+  /* Slightly faded ink. */
+  text-shadow: 0 0 0.5px rgba(38, 48, 42, 0.45);
+}
+
+/* Tractor-feed strips down both edges, holes drawn with radial gradients (the desk shows through). */
+.paper::before,
+.paper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  background:
+    radial-gradient(circle at 50% 50%, #2f7f7d 0 6px, #9aa896 6.5px 8px, transparent 8.5px) 0 0 / 44px 48px
+      repeat-y,
+    #eef4ea;
+}
+
+.paper::before {
+  left: 0;
+  border-right: 2px dotted #aab7a5;
+}
+
+.paper::after {
+  right: 0;
+  border-left: 2px dotted #aab7a5;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.name {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 48px;
+  letter-spacing: 0.02em;
+}
+
+.role {
+  margin: 0;
+  font-weight: 600;
+}
+
+.contact {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.paper a {
+  color: #1c3f94;
+  text-decoration: underline;
+}
+
+.paper a:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+.section {
+  margin-top: 24px;
+}
+
+.sectionTitle {
+  margin: 0 0 12px 0;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 32px;
+  letter-spacing: 0.08em;
+  border-bottom: 2px dashed #26302a;
+  break-after: avoid;
+}
+
+.about,
+.skills {
+  margin: 0;
+}
+
+.entry {
+  margin-bottom: 24px;
+}
+
+.company {
+  margin: 0;
+  font-weight: 600;
+}
+
+.entryTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.dates {
+  margin: 0;
+}
+
+.bullets {
+  list-style: none;
+  margin: 4px 0 0 0;
+  padding: 0;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 2ch;
+  margin-bottom: 4px;
+}
+
+.bullets li::before {
+  content: '-';
+  position: absolute;
+  left: 0;
+}
+
+.skill {
+  margin: 0 0 4px 0;
+}
+
+.skillLabel {
+  font-weight: 600;
+}
+
+/* Phone: full-width sheet, no tractor-feed strips, nothing wider than the screen. */
+@media (max-width: 599.98px) {
+  .slot {
+    margin: 0 0 -8px 0;
+  }
+
+  .paper {
+    padding: 32px 16px 32px 16px;
+  }
+
+  .paper::before,
+  .paper::after {
+    display: none;
+  }
+
+  .name {
+    font-size: 38px;
+    line-height: 40px;
+  }
+
+  .paper,
+  .bullets li,
+  .skill {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Print: plain black text on white; the paper dressing, slot and button are dropped. */
+@media print {
+  .toolbar,
+  .slot {
+    display: none;
+  }
+
+  .page {
+    max-width: none;
+    color: #000000;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+
+  .paper {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    text-shadow: none;
+    color: #000000;
+  }
+
+  .paper::before,
+  .paper::after {
+    display: none;
+  }
+
+  .paper a {
+    color: #000000;
+    text-decoration: underline;
+  }
+
+  .header {
+    margin-bottom: 12pt;
+  }
+
+  .name {
+    font-size: 26pt;
+    line-height: 1.1;
+  }
+
+  .section {
+    margin-top: 12pt;
+  }
+
+  .sectionTitle {
+    font-size: 16pt;
+    line-height: 1.2;
+    margin-bottom: 6pt;
+    border-bottom-color: #000000;
+  }
+
+  .entry {
+    margin-bottom: 10pt;
+    break-inside: avoid;
+  }
+
+  .entryTitle {
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+
+  .bullets li {
+    margin-bottom: 2pt;
+    break-inside: avoid;
+  }
+
+  .skill {
+    margin-bottom: 2pt;
+    break-inside: avoid;
+  }
+}
+
+@page {
+  margin: 15mm 14mm;
+}

@@ -31,3 +31,17 @@ a {
   outline: 2px solid #000000;
   outline-offset: 2px;
 }
+
+/* Print: the site chrome (pet, top bar, taskbars) marks itself with data-print-hide. */
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    color: #000000;
+    min-height: 0;
+  }
+
+  [data-print-hide] {
+    display: none !important;
+  }
+}

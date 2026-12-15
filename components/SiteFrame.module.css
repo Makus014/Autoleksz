@@ -6,6 +6,11 @@
   flex-direction: column;
 }
 
+/* Wrapper that only carries the print-hide hook; it adds no box of its own. */
+.chrome {
+  display: contents;
+}
+
 .main {
   flex: 1 0 auto;
   width: 100%;
@@ -60,5 +65,27 @@
     padding: 0;
     gap: 0;
     position: relative;
+  }
+}
+
+/* Print: no desktop colour, no frame padding, normal block flow so the content paginates. */
+@media print {
+  .desktop,
+  .home {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .main,
+  .home .main {
+    display: block;
+    flex: none;
+    padding: 0;
+    gap: 0;
+    position: static;
   }
 }
