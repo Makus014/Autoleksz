@@ -1,18 +1,94 @@
-.fieldsets {
-  padding: 12px 14px 16px 14px;
+/* One Control Panel window per group; they wrap to one column when narrow. */
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* Inside an Explorer window the content sits in a white panel: tighter spacing. */
+.embedded {
+  gap: 14px;
+  padding: 10px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The sunken "Large icons" view. */
+.view {
+  flex: 1 1 auto;
+  margin: 6px 0 0 0;
+  background: #dcdcdc;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow: inset 1px 1px #1a1a1a;
+  padding: 6px;
+  min-width: 0;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px;
+}
+
+.tool {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  font-size: 14px;
-}
-
-.fieldsets fieldset {
-  margin: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
   min-width: 0;
-  border: 2px groove #f2f2f2;
-  padding: 4px 12px 10px 12px;
+  text-align: center;
+  cursor: default;
 }
 
-.fieldsets legend {
-  padding: 0 4px;
+.icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  box-shadow: 1px 1px #1a1a1a;
+}
+
+.label {
+  font-size: 12px;
+  line-height: 1.3;
+  padding: 1px 3px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.tool:hover .label,
+.selected .label {
+  background: #0b2a7a;
+  color: #ffffff;
+  outline: 1px dotted #ffffff;
+  outline-offset: -2px;
+}
+
+.status {
+  margin-top: 3px;
+  padding: 2px 8px;
+  font-size: 12px;
+  border: 1px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
 }
