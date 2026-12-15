@@ -12,8 +12,8 @@ const pixel = Pixelify_Sans({
 
 const siteName = 'AutoLeksz';
 const description =
-  'Marcus Tadili, software engineer in Dubai. Workflow automation, AI agents and the APIs around them.';
-const portraitAlt = 'Marcus Tadili in a dark suit and purple tie, arms crossed';
+  'Marcus Tadili, Co-founder & CTO in Dubai. Workflow automation, AI agents and the APIs around them.';
+const ogAlt = 'Marcus Tadili, Co-founder & CTO, in a dark suit and purple tie, on a teal card that reads AutoLeksz';
 
 // TODO: no domain yet. Replace with the real site URL once one exists; until then
 // the Vercel production URL (when set at build time) or localhost is used so the
@@ -33,13 +33,13 @@ export const metadata: Metadata = {
     siteName,
     title: siteName,
     description,
-    images: [{ url: '/portrait.jpg', width: 1066, height: 1599, alt: portraitAlt }],
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: ogAlt }],
   },
   twitter: {
     card: 'summary_large_image',
     title: siteName,
     description,
-    images: [{ url: '/portrait.jpg', alt: portraitAlt }],
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: ogAlt }],
   },
 };
 

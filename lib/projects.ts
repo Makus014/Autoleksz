@@ -43,6 +43,8 @@ export type ProjectFrontmatter = {
   logo?: boolean;
   /** Demo video shown in a "Media Player" window. Takes the place of `images`. */
   video?: ProjectVideo;
+  /** `true` keeps the file but leaves the project out of every page (for drafts and placeholders). */
+  hidden?: boolean;
 };
 
 export type Project = ProjectFrontmatter & {
@@ -128,6 +130,9 @@ function assertFrontmatter(slug: string, fm: Partial<ProjectFrontmatter>): Proje
       throw new Error(`${where}: frontmatter "video" needs "src", "poster", "width", "height" and "label"`);
     }
   }
+  if (fm.hidden !== undefined && typeof fm.hidden !== 'boolean') {
+    throw new Error(`${where}: frontmatter "hidden" must be true or false`);
+  }
   return fm as ProjectFrontmatter;
 }
 
@@ -148,5 +153,5 @@ export async function getProjects(section: ProjectSectionName): Promise<Project[
     }),
   );
 
-  return projects.filter((p) => p.section === section).sort((a, b) => a.order - b.order);
+  return projects.filter((p) => !p.hidden && p.section === section).sort((a, b) => a.order - b.order);
 }
