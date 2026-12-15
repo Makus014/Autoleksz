@@ -1,0 +1,39 @@
+.wrap {
+  margin: 10px 12px 0 12px;
+}
+
+/* Bevelled grey button, like the ad banner button; sunken while the list is open. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 6px 14px;
+  color: #111111;
+  background: #c3c3c3;
+  border: 2px solid;
+  border-color: #ffffff #1a1a1a #1a1a1a #ffffff;
+  box-shadow: inset -1px -1px #808080;
+  font-family: var(--font-pixel), Tahoma, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.toggle:active,
+.toggle[aria-expanded='true'] {
+  border-color: #1a1a1a #ffffff #ffffff #1a1a1a;
+  box-shadow: inset 1px 1px #808080;
+}
+
+.marker {
+  display: inline-block;
+  width: 1ch;
+  text-align: center;
+  font-weight: 700;
+}
+
+.wrap > div {
+  margin: 0 -12px;
+}

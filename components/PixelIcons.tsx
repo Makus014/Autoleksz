@@ -164,6 +164,23 @@ export function EmailIcon({ size }: IconProps) {
   );
 }
 
+/** Printed page with a folded corner: the Résumé desktop icon, Start menu entry and top bar button. */
+export function ResumeIcon({ size }: IconProps) {
+  return (
+    <Pixel size={size}>
+      <rect x="3" y="1" width="10" height="14" fill="#1a1a1a" />
+      <rect x="4" y="2" width="8" height="12" fill="#ffffff" />
+      <rect x="9" y="2" width="3" height="3" fill="#c3c3c3" />
+      <rect x="9" y="2" width="1" height="3" fill="#808080" />
+      <rect x="9" y="4" width="3" height="1" fill="#808080" />
+      <rect x="5" y="3" width="3" height="2" fill="#0b2a7a" />
+      <rect x="5" y="7" width="6" height="1" fill="#3a6fc4" />
+      <rect x="5" y="9" width="6" height="1" fill="#3a6fc4" />
+      <rect x="5" y="11" width="4" height="1" fill="#3a6fc4" />
+    </Pixel>
+  );
+}
+
 /** Bare octocat mark (no background), for the top bar button. */
 export function GitHubMark({ size, color = '#1a1a1a' }: { size: number; color?: string }) {
   return (

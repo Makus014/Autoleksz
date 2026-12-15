@@ -4,7 +4,7 @@ Portfolio site for Marcus Tadili, styled as a retro desktop. Next.js (App Router
 static export. Plain CSS, no UI library.
 
 Pages: About (`/`), Work (`/work/`), Side projects (`/side-projects/`), Before that
-(`/before-that/`), Tools (`/tools/`), Contact (`/contact/`).
+(`/before-that/`), Tools (`/tools/`), Contact (`/contact/`), Résumé (`/resume/`).
 
 ## Run it
 
@@ -49,7 +49,7 @@ Frontmatter fields:
 | Field     | Required | Meaning                                                                                                                                                                  |
 | --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `title`   | yes      | Project name, shown as the heading.                                                                                                                                      |
-| `section` | yes      | `work` (the Work page), `side` (the "Things I'm building on the side" window on Side projects) or `archive` (a block in "Archive – older projects" on Side projects).     |
+| `section` | yes      | `work` (the Work page), `side` (the "Things I'm building on the side" window on Side projects) or `archive` (a block in "Archive – older projects" on Side projects, which is collapsed behind a "Show older projects (N)" button until the visitor opens it, so its videos do not play until then).     |
 | `order`   | yes      | Number. Projects sort ascending within their section.                                                                                                                    |
 | `meta`    | no       | The grey line under the heading. Leave it out to show no line.                                                                                                                                        |
 | `stack`   | no       | List of technologies, shown as a monospace line under the text.                                                                                                          |
@@ -64,6 +64,7 @@ Frontmatter fields:
 | `images`  | no       | Side and archive media: a list of `{src, alt, width, height}` (paths under `public/`, for example `/projects/name.png`). One image is one frame with its file name in the title bar. Several make a gallery: the first is the main frame, and the others are thumbnails that swap into it when clicked. Shown after the `stack` line, before `link`. |
 | `logo`    | no       | `true` with exactly one entry in `images`: shows it as a logo tile (white frame, logo centred and contained) instead of a screenshot frame. Used by Homela and Chreq. |
 | `video`   | no       | Demo video in a "Media Player" window titled `<slug>.mp4`, with `src`, `poster`, `width`, `height` and `label` (a description for assistive tech). Paths are under `public/` (videos live in `public/videos/`). It is muted and loops, and starts by itself unless the visitor prefers reduced motion. Use it instead of `images`. |
+| `hidden`  | no       | `true` keeps the file but leaves the project out of every page (the Side projects page and its Explorer tab, and the Work page). Use it for drafts and placeholders. Remove the line or set `false` to show it again. |
 
 The Markdown body is the description, and links inside it work as normal Markdown links. Two
 components are available inside project files: `<FlowDiagram />` (the Onboardly flow diagram) and
@@ -87,6 +88,23 @@ The text of the other pages (About, Before that, Tools, Contact) lives in `compo
   visitor prefers reduced motion.
 
 ## Window behaviour (XP desktop, 600px and wider)
+
+Starting layout (`initialLayout` in `lib/desktop.ts`, a pure function of the desktop area: the viewport
+minus the 58px top bar and the 40px taskbar). The server renders the layout for a 1280 x 702 area; on mount
+the desktop measures the real area once and `DesktopProvider` applies it (action `layout`), before the
+first paint. System Properties is always fully visible inside the area and never overlapped by another
+visible window. A window with no room starts minimized (it keeps its taskbar button and can be restored).
+With the desktop icons in one column (area at least 635px tall, so viewport height of about 733px or more):
+
+| Viewport width | How I work | Explorer |
+| -------------- | ---------- | -------- |
+| under 1124px | minimized (no room beside System Properties) | minimized |
+| 1124px to 1383px | top-right | minimized |
+| 1384px and up | top-right | under How I work, right-aligned, when the viewport is at least 1014px tall; otherwise minimized |
+| 1796px and up | top-right | left of How I work, bottom-aligned (when the above does not apply) |
+
+System Properties sits at the left, right of the icon columns. The measured heights the function plans
+with (`ABOUT_H`, `HOW_H`) have a little slack, so re-measure and update them when those windows' content changes.
 
 Pointer:
 

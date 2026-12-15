@@ -2,6 +2,7 @@
 
 import { withBase } from '@/lib/asset';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import {
@@ -16,13 +17,13 @@ import {
   snapForPoint,
 } from '@/lib/desktop';
 import type { OpenablePageId, PageId, Snap, WindowId } from '@/lib/desktop';
-import { ABOUT, EMAIL_HREF, GITHUB_HREF, LINKEDIN_HREF, PORTRAIT_ALT } from '@/lib/home';
+import { ABOUT, EMAIL_HREF, GITHUB_HREF, LINKEDIN_HREF, PORTRAIT_ALT, RESUME_HREF } from '@/lib/home';
 import { browserWindows, useDesktop } from './DesktopProvider';
 import Explorer from './Explorer';
 import HowIWork from './HowIWork';
 import PageIcon from './PageIcon';
 import Pet from './Pet';
-import { EmailIcon, ExplorerIcon, FolderIcon, GitHubIcon, LinkedInIcon, SystemIcon } from './PixelIcons';
+import { EmailIcon, ExplorerIcon, FolderIcon, GitHubIcon, LinkedInIcon, ResumeIcon, SystemIcon } from './PixelIcons';
 import XpWindow from './XpWindow';
 import styles from './HomeDesktop.module.css';
 
@@ -46,14 +47,16 @@ function HomeTab() {
 /**
  * Home page at 600px and wider: the XP desktop. It fills the space between the top bar and the
  * taskbar: icons on the left, the roaming dog, and three draggable windows (System Properties, the
- * How I work copy dialog and the AutoLeksz Explorer). `pages` is the real content of each route.
+ * How I work copy dialog and the AutoLeksz Explorer), laid out for the area by `initialLayout`.
+ * `pages` is the real content of each route.
  */
 export default function HomeDesktop({ pages }: { pages: Record<OpenablePageId, ReactNode> }) {
   const { state, dispatch } = useDesktop();
   const root = useRef<HTMLDivElement>(null);
 
-  // Keep every window inside the desktop area, now and whenever the area, a window's size or the set
-  // of visible windows changes. Sizes are read from the DOM, so auto-height windows are handled.
+  // Fit the starting layout to the real desktop area (once), then keep every window inside the area, now
+  // and whenever the area, a window's size or the set of visible windows changes. Sizes are read from
+  // the DOM, so auto-height windows are handled.
   const visibility = state.windows.map((w) => `${w.id}${w.open}${w.minimized}${w.snapped}`).join();
   useLayoutEffect(() => {
     const el = root.current;
@@ -62,6 +65,7 @@ export default function HomeDesktop({ pages }: { pages: Record<OpenablePageId, R
       const areaW = el.clientWidth;
       const areaH = el.clientHeight;
       if (areaW === 0 || areaH === 0) return; // below 600px the desktop is hidden
+      dispatch({ type: 'layout', areaW, areaH }); // no-op after the first time
       const sizes: Partial<Record<string, { w: number; h: number }>> = {};
       el.querySelectorAll<HTMLElement>('[data-win]').forEach((win) => {
         if (win.offsetWidth > 0) {
@@ -263,6 +267,12 @@ export default function HomeDesktop({ pages }: { pages: Record<OpenablePageId, R
             <span className={labelClass(id)}>{PAGES[id].label}</span>
           </button>
         ))}
+        <Link href={RESUME_HREF} className={styles.icon} onClick={() => dispatch({ type: 'select', key: 'resume' })}>
+          <span className={glyphClass('resume')}>
+            <ResumeIcon size={32} />
+          </span>
+          <span className={labelClass('resume')}>Résumé</span>
+        </Link>
         {LINK_ICONS.map(({ key, label, href, icon, external }) => (
           <a
             key={key}
